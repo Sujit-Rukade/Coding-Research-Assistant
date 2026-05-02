@@ -151,8 +151,18 @@ class Workflow:
             HumanMessage(content=self.prompts.recommendations_user(state.query, company_data))
         ]
 
-        response = self.llm.invoke(messages)
-        return {"analysis": response.content}
+        try:
+            response = self.llm.invoke(messages)
+            return {"analysis": response.content}
+        except Exception as e:
+            print(e)
+            # Graceful fallback when Gemini quota/rate limits are hit.
+            fallback = (
+                "Recommendation temporarily unavailable because the model API quota "
+                "was exceeded. Please retry later, switch to a different model/API key, "
+                "or reduce request volume."
+            )
+            return {"analysis": fallback}
 
     def run(self, query: str) -> ResearchState:
         initial_state = ResearchState(query=query)
