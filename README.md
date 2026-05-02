@@ -54,8 +54,8 @@ This design separates concerns cleanly: retrieval, reasoning, and final synthesi
 ## ⚙️ Setup & Run
 ### 1) Clone the repository
 ```bash
-git clone https://github.com/Sujit-Rukade/Coding-Research-Assistant.git
-cd Coding-Research-Assistant
+git clone https://github.com/Sujit-Rukade/DevTool-Scout.git
+cd DevTool-Scout
 ```
 
 ### 2) Install dependencies
