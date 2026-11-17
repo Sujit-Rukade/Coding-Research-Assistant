@@ -138,14 +138,19 @@ before it runs.
   should be read as directional, not absolute.
 - **p95 of run-2 (923s) is inflated** by provider retry delays on the final
   quota-degraded case. p50 (126s) is the more representative latency number.
-- **Manifest `git_commit` is `d1d1076` for both runs** — the fix was
-  uncommitted at benchmark time, so the commit SHA does not distinguish them.
-  The code delta is described above; future benchmark runs should be committed
-  first.
-- **Tool recall of ~0.46 reflects label strictness**, not just agent quality:
-  the planner is free to choose any 5 tools, and credit requires exact-name
-  matches against the golden labels (e.g. planner picked "GitLab CI/CD" where
-  the label says "GitLab CI").
+- **Manifest `git_commit` is `d1d1076` for all recorded runs** — the code was
+  uncommitted at benchmark time (the repo predates these results). The
+  benchmarked code has since been committed as `cb540fb`; the run-1↔run-2
+  delta is described in "What run-1 found". Future manifests will resolve to
+  commits that actually contain the benchmarked code.
+- **Lenient metrics are re-scored, not re-run** — `rescored_metrics.json` files
+  are derived from the same stored expected/predicted labels, so they share
+  each run's provenance exactly. The original `report.json` files are
+  immutable.
+- **Exact tool recall understates real coverage** — the planner picks free-form
+  names ("GitLab CI/CD" vs label "GitLab CI", "ChromaDB" vs "Chroma"). Lenient
+  matching re-scores the same cases at 0.56–0.72 recall; the exact↔lenient gap
+  is reported rather than choosing one definition silently.
 - run-1 and run-2 differ in *both* code and cache warmth — the improvement is
   primarily attributable to the fix (crash elimination), but the artifacts are
   reported as-is without a controlled ablation.
