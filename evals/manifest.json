@@ -1,0 +1,14 @@
+{
+  "generated_at": "2026-11-17T23:46:08.572879+00:00",
+  "git_commit": "d1d107696737febb1c5496f872337a9419d7b6e2",
+  "dataset_path": "evals\\dataset\\golden.json",
+  "dataset_sha256": "80a9e83efc39adcbbccf09ce82d3d64fee68811cdc510bb1eb68ad6af18b13c4",
+  "subset": "smoke",
+  "offline": true,
+  "model": "gemini-3.8-flash",
+  "model_provider": "google_genai",
+  "judge_mode": "offline",
+  "retrieval_provider": "auto",
+  "python_version": "3.13.16",
+  "command": "F:\\AI-Research\\advanced-agent\\.venv\\Scripts\\devtool-scout evals run --subset smoke --offline --judge offline --update-baseline"
+}

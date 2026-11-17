@@ -1,0 +1,19 @@
+services:
+  api:
+    build: .
+    image: devtool-scout:latest
+    ports:
+      - "7860:7860"
+    env_file:
+      - .env
+    environment:
+      DEVTOOL_SCOUT_OFFLINE: ${DEVTOOL_SCOUT_OFFLINE:-false}
+      RETRIEVAL_PROVIDER: ${RETRIEVAL_PROVIDER:-auto}
+      CACHE_DIR: /app/.cache/devtool_scout
+      CHECKPOINT_DB: /app/.cache/devtool_scout/checkpoints.sqlite
+    volumes:
+      - devtool_scout_cache:/app/.cache
+    restart: unless-stopped
+
+volumes:
+  devtool_scout_cache:

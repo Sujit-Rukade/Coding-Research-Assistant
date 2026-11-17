@@ -1,0 +1,689 @@
+{
+  "generated_at": "2026-11-17T14:11:35.800046+00:00",
+  "subset": "full",
+  "model": "gemini-3.5-flash-lite",
+  "model_provider": "google_genai",
+  "offline": false,
+  "manifest": {
+    "generated_at": "2026-11-17T14:11:35.800046+00:00",
+    "git_commit": "d1d107696737febb1c5496f872337a9419d7b6e2",
+    "dataset_path": "evals\\dataset\\golden.json",
+    "dataset_sha256": "80a9e83efc39adcbbccf09ce82d3d64fee68811cdc510bb1eb68ad6af18b13c4",
+    "subset": "full",
+    "offline": false,
+    "model": "gemini-3.5-flash-lite",
+    "model_provider": "google_genai",
+    "judge_mode": "model",
+    "retrieval_provider": "auto",
+    "python_version": "3.13.16",
+    "command": "F:\\AI-Research\\advanced-agent\\.venv\\Scripts\\devtool-scout evals run --subset full --judge model --output-dir evals/live/2026-11-17/run-1"
+  },
+  "summary": {
+    "cases": 16,
+    "tool_precision": 0.1,
+    "tool_recall": 0.109375,
+    "field_accuracy": 0.125,
+    "constraint_fit": 0.5,
+    "citation_coverage": 0.0625,
+    "citation_valid_rate": 1.0,
+    "citation_faithfulness": 0.5,
+    "recommendation_quality": 1.4375,
+    "success_rate": 0.125,
+    "mean_duration_ms": 107020.5,
+    "p50_duration_ms": 101066.0,
+    "p95_duration_ms": 226682.0,
+    "total_llm_calls": 261,
+    "total_retrieval_calls": 232,
+    "total_cache_hits": 108,
+    "total_provider_fallbacks": 9,
+    "total_critic_iterations": 4
+  },
+  "cases": [
+    {
+      "case_id": "smoke-backend-frameworks",
+      "query": "best Python backend framework for APIs",
+      "expected_tools": [
+        "FastAPI",
+        "Django",
+        "Flask"
+      ],
+      "predicted_tools": [],
+      "recommended_tool": "",
+      "metrics": {
+        "tool_precision": 0.0,
+        "tool_recall": 0.0,
+        "field_accuracy": 0.0,
+        "constraint_fit": 1.0,
+        "citation_coverage": 0.0,
+        "citation_valid_rate": 1.0
+      },
+      "judge": {
+        "citation_faithfulness": 1.0,
+        "recommendation_quality": 1.0,
+        "rationale": "The report JSON is empty (no citations, no claims, no recommendations), so vacuously citation faithfulness is technically 1.0, but recommendation quality is 1.0 due to lack of any content."
+      },
+      "run": {
+        "success": false,
+        "duration_ms": 100186,
+        "llm_calls": 14,
+        "retrieval_calls": 12,
+        "github_calls": null,
+        "critic_iterations": null,
+        "cache_hits": 10,
+        "cache_misses": 2,
+        "provider_failures": 0,
+        "provider_fallbacks": 0
+      },
+      "errors": [
+        "'NoneType' object has no attribute 'query' and no __dict__ for setting new attributes"
+      ]
+    },
+    {
+      "case_id": "smoke-vector-db-rag",
+      "query": "best vector database for a Python RAG application",
+      "expected_tools": [
+        "Qdrant",
+        "Weaviate",
+        "Pinecone",
+        "pgvector"
+      ],
+      "predicted_tools": [],
+      "recommended_tool": "",
+      "metrics": {
+        "tool_precision": 0.0,
+        "tool_recall": 0.0,
+        "field_accuracy": 0.0,
+        "constraint_fit": 1.0,
+        "citation_coverage": 0.0,
+        "citation_valid_rate": 1.0
+      },
+      "judge": {
+        "citation_faithfulness": null,
+        "recommendation_quality": 1.0,
+        "rationale": "The report JSON is empty and contains no citations, sections, or recommended tools to evaluate."
+      },
+      "run": {
+        "success": false,
+        "duration_ms": 128515,
+        "llm_calls": 20,
+        "retrieval_calls": 18,
+        "github_calls": null,
+        "critic_iterations": null,
+        "cache_hits": 8,
+        "cache_misses": 10,
+        "provider_failures": 1,
+        "provider_fallbacks": 1
+      },
+      "errors": [
+        "'NoneType' object has no attribute 'query' and no __dict__ for setting new attributes"
+      ]
+    },
+    {
+      "case_id": "smoke-auth-provider",
+      "query": "authentication provider for a small SaaS application",
+      "expected_tools": [
+        "Clerk",
+        "Auth0",
+        "Supabase Auth",
+        "Firebase Auth"
+      ],
+      "predicted_tools": [],
+      "recommended_tool": "",
+      "metrics": {
+        "tool_precision": 0.0,
+        "tool_recall": 0.0,
+        "field_accuracy": null,
+        "constraint_fit": 1.0,
+        "citation_coverage": 0.0,
+        "citation_valid_rate": 1.0
+      },
+      "judge": {
+        "citation_faithfulness": null,
+        "recommendation_quality": 1.0,
+        "rationale": "The report JSON is empty and contains no citations, sections, or recommended tools to evaluate."
+      },
+      "run": {
+        "success": false,
+        "duration_ms": 9934,
+        "llm_calls": 1,
+        "retrieval_calls": 0,
+        "github_calls": null,
+        "critic_iterations": null,
+        "cache_hits": 0,
+        "cache_misses": 0,
+        "provider_failures": 0,
+        "provider_fallbacks": 0
+      },
+      "errors": [
+        "'NoneType' object has no attribute 'candidate_tools'"
+      ]
+    },
+    {
+      "case_id": "smoke-observability",
+      "query": "observability tool for a small backend service",
+      "expected_tools": [
+        "Sentry",
+        "Grafana",
+        "Datadog",
+        "Better Stack"
+      ],
+      "predicted_tools": [],
+      "recommended_tool": "",
+      "metrics": {
+        "tool_precision": 0.0,
+        "tool_recall": 0.0,
+        "field_accuracy": null,
+        "constraint_fit": 1.0,
+        "citation_coverage": 0.0,
+        "citation_valid_rate": 1.0
+      },
+      "judge": {
+        "citation_faithfulness": 0.0,
+        "recommendation_quality": 1.0,
+        "rationale": "The report JSON is empty (missing summary, sections, citations, and a recommended tool). No claims are made, but it fails to fulfill the requested evaluation of a developer-tool research report."
+      },
+      "run": {
+        "success": false,
+        "duration_ms": 130577,
+        "llm_calls": 20,
+        "retrieval_calls": 18,
+        "github_calls": null,
+        "critic_iterations": null,
+        "cache_hits": 8,
+        "cache_misses": 10,
+        "provider_failures": 1,
+        "provider_fallbacks": 1
+      },
+      "errors": [
+        "'NoneType' object has no attribute 'query' and no __dict__ for setting new attributes"
+      ]
+    },
+    {
+      "case_id": "smoke-ci-tools",
+      "query": "CI tool for a small Python project",
+      "expected_tools": [
+        "GitHub Actions",
+        "CircleCI",
+        "Buildkite",
+        "GitLab CI"
+      ],
+      "predicted_tools": [],
+      "recommended_tool": "",
+      "metrics": {
+        "tool_precision": 0.0,
+        "tool_recall": 0.0,
+        "field_accuracy": null,
+        "constraint_fit": 1.0,
+        "citation_coverage": 0.0,
+        "citation_valid_rate": 1.0
+      },
+      "judge": {
+        "citation_faithfulness": null,
+        "recommendation_quality": 1.0,
+        "rationale": "The report JSON is empty and missing all required fields such as summary, sections, and citations. Therefore, the recommendation quality is at its lowest."
+      },
+      "run": {
+        "success": false,
+        "duration_ms": 110290,
+        "llm_calls": 18,
+        "retrieval_calls": 16,
+        "github_calls": null,
+        "critic_iterations": null,
+        "cache_hits": 8,
+        "cache_misses": 8,
+        "provider_failures": 0,
+        "provider_fallbacks": 0
+      },
+      "errors": [
+        "'NoneType' object has no attribute 'query' and no __dict__ for setting new attributes"
+      ]
+    },
+    {
+      "case_id": "python-orm",
+      "query": "best ORM for a production Python application",
+      "expected_tools": [
+        "SQLAlchemy",
+        "Django ORM",
+        "Prisma",
+        "Tortoise ORM"
+      ],
+      "predicted_tools": [
+        "SQLAlchemy",
+        "Django ORM",
+        "Tortoise ORM",
+        "Prisma Client Python",
+        "Pony ORM"
+      ],
+      "recommended_tool": "SQLAlchemy",
+      "metrics": {
+        "tool_precision": 0.6,
+        "tool_recall": 0.75,
+        "field_accuracy": 1.0,
+        "constraint_fit": 1.0,
+        "citation_coverage": 1.0,
+        "citation_valid_rate": 1.0
+      },
+      "judge": {
+        "citation_faithfulness": 1.0,
+        "recommendation_quality": 4.5,
+        "rationale": ""
+      },
+      "run": {
+        "success": true,
+        "duration_ms": 100761,
+        "llm_calls": 16,
+        "retrieval_calls": 14,
+        "github_calls": 2,
+        "critic_iterations": 2,
+        "cache_hits": 4,
+        "cache_misses": 10,
+        "provider_failures": 0,
+        "provider_fallbacks": 0
+      },
+      "errors": []
+    },
+    {
+      "case_id": "api-gateway",
+      "query": "API gateway for a small microservices deployment",
+      "expected_tools": [
+        "Kong",
+        "Tyk",
+        "NGINX",
+        "AWS API Gateway"
+      ],
+      "predicted_tools": [],
+      "recommended_tool": "",
+      "metrics": {
+        "tool_precision": 0.0,
+        "tool_recall": 0.0,
+        "field_accuracy": null,
+        "constraint_fit": 0.0,
+        "citation_coverage": 0.0,
+        "citation_valid_rate": 1.0
+      },
+      "judge": {
+        "citation_faithfulness": null,
+        "recommendation_quality": 1.0,
+        "rationale": "The report JSON is empty (missing summary, sections, citations, and a recommended tool), so it cannot be properly evaluated for citation faithfulness, and its recommendation quality is the lowest possible (1.0) because no recommendations or content are provided for the given query."
+      },
+      "run": {
+        "success": false,
+        "duration_ms": 103981,
+        "llm_calls": 14,
+        "retrieval_calls": 12,
+        "github_calls": null,
+        "critic_iterations": null,
+        "cache_hits": 4,
+        "cache_misses": 8,
+        "provider_failures": 0,
+        "provider_fallbacks": 0
+      },
+      "errors": [
+        "'NoneType' object has no attribute 'query' and no __dict__ for setting new attributes"
+      ]
+    },
+    {
+      "case_id": "testing-framework",
+      "query": "testing framework for a Python and JavaScript monorepo",
+      "expected_tools": [
+        "pytest",
+        "Jest",
+        "Playwright",
+        "Vitest"
+      ],
+      "predicted_tools": [],
+      "recommended_tool": "",
+      "metrics": {
+        "tool_precision": 0.0,
+        "tool_recall": 0.0,
+        "field_accuracy": 0.0,
+        "constraint_fit": 0.0,
+        "citation_coverage": 0.0,
+        "citation_valid_rate": 1.0
+      },
+      "judge": {
+        "citation_faithfulness": null,
+        "recommendation_quality": 1.0,
+        "rationale": "The report JSON is empty and contains no citations, sections, or recommended tools. Therefore, citation faithfulness cannot be evaluated (null) and recommendation quality is at the minimum level because no tool or analysis is provided for a valid query."
+      },
+      "run": {
+        "success": false,
+        "duration_ms": 105387,
+        "llm_calls": 19,
+        "retrieval_calls": 18,
+        "github_calls": null,
+        "critic_iterations": null,
+        "cache_hits": 8,
+        "cache_misses": 10,
+        "provider_failures": 2,
+        "provider_fallbacks": 2
+      },
+      "errors": [
+        "'NoneType' object has no attribute 'citations'"
+      ]
+    },
+    {
+      "case_id": "message-queue",
+      "query": "message queue for background jobs in a Python service",
+      "expected_tools": [
+        "RabbitMQ",
+        "Kafka",
+        "Redis Streams",
+        "Celery"
+      ],
+      "predicted_tools": [],
+      "recommended_tool": "",
+      "metrics": {
+        "tool_precision": 0.0,
+        "tool_recall": 0.0,
+        "field_accuracy": null,
+        "constraint_fit": 0.0,
+        "citation_coverage": 0.0,
+        "citation_valid_rate": 1.0
+      },
+      "judge": {
+        "citation_faithfulness": null,
+        "recommendation_quality": 1.0,
+        "rationale": "The report JSON is empty and contains no citations, sections, or recommended tools to evaluate."
+      },
+      "run": {
+        "success": false,
+        "duration_ms": 89027,
+        "llm_calls": 16,
+        "retrieval_calls": 14,
+        "github_calls": null,
+        "critic_iterations": null,
+        "cache_hits": 6,
+        "cache_misses": 8,
+        "provider_failures": 0,
+        "provider_fallbacks": 0
+      },
+      "errors": [
+        "'NoneType' object has no attribute 'query' and no __dict__ for setting new attributes"
+      ]
+    },
+    {
+      "case_id": "deployment-platform",
+      "query": "deployment platform for a small full-stack startup app",
+      "expected_tools": [
+        "Vercel",
+        "Railway",
+        "Fly.io",
+        "Render"
+      ],
+      "predicted_tools": [
+        "Vercel",
+        "Render",
+        "Railway",
+        "Fly.io"
+      ],
+      "recommended_tool": "Render",
+      "metrics": {
+        "tool_precision": 1.0,
+        "tool_recall": 1.0,
+        "field_accuracy": null,
+        "constraint_fit": 1.0,
+        "citation_coverage": 0.0,
+        "citation_valid_rate": 1.0
+      },
+      "judge": {
+        "citation_faithfulness": 1.0,
+        "recommendation_quality": 4.5,
+        "rationale": "The report accurately synthesizes the core features of the expected tools (Vercel, Railway, Fly.io, Render) based on standard knowledge and the general descriptions provided in the report. Since no external citation brackets or quotes were explicitly supplied in the citations array, but the content accurately represents each platform's typical use case for a small full-stack startup app, the faithfulness and recommendation quality are solid. Recommendation quality is set to 4.5 for being concise, structured, and accurately identifying appropriate PaaS/cloud options for a full-stack startup."
+      },
+      "run": {
+        "success": true,
+        "duration_ms": 100171,
+        "llm_calls": 18,
+        "retrieval_calls": 16,
+        "github_calls": 0,
+        "critic_iterations": 2,
+        "cache_hits": 8,
+        "cache_misses": 8,
+        "provider_failures": 2,
+        "provider_fallbacks": 2
+      },
+      "errors": []
+    },
+    {
+      "case_id": "frontend-framework",
+      "query": "frontend framework for a dashboard-heavy SaaS product",
+      "expected_tools": [
+        "React",
+        "Vue",
+        "Svelte",
+        "Angular"
+      ],
+      "predicted_tools": [],
+      "recommended_tool": "",
+      "metrics": {
+        "tool_precision": 0.0,
+        "tool_recall": 0.0,
+        "field_accuracy": 0.0,
+        "constraint_fit": 0.0,
+        "citation_coverage": 0.0,
+        "citation_valid_rate": 1.0
+      },
+      "judge": {
+        "citation_faithfulness": 0.0,
+        "recommendation_quality": 1.0,
+        "rationale": "The report JSON is empty (missing summary, sections, citations, and a recommended tool). Therefore, it cannot be evaluated for citation faithfulness, and recommendation quality fails since no tool was recommended."
+      },
+      "run": {
+        "success": false,
+        "duration_ms": 108477,
+        "llm_calls": 22,
+        "retrieval_calls": 20,
+        "github_calls": null,
+        "critic_iterations": null,
+        "cache_hits": 10,
+        "cache_misses": 10,
+        "provider_failures": 0,
+        "provider_fallbacks": 0
+      },
+      "errors": [
+        "'NoneType' object has no attribute 'query' and no __dict__ for setting new attributes"
+      ]
+    },
+    {
+      "case_id": "python-package-manager",
+      "query": "Python package manager for a fast modern project",
+      "expected_tools": [
+        "uv",
+        "Poetry",
+        "pip",
+        "PDM"
+      ],
+      "predicted_tools": [],
+      "recommended_tool": "",
+      "metrics": {
+        "tool_precision": 0.0,
+        "tool_recall": 0.0,
+        "field_accuracy": 0.0,
+        "constraint_fit": 0.0,
+        "citation_coverage": 0.0,
+        "citation_valid_rate": 1.0
+      },
+      "judge": {
+        "citation_faithfulness": null,
+        "recommendation_quality": 1.0,
+        "rationale": "The report JSON is completely empty (no sections, citations, recommended tool, or summary), making it impossible to evaluate recommendation quality or citation faithfulness effectively. Giving a minimal or zero score due to lack of content."
+      },
+      "run": {
+        "success": false,
+        "duration_ms": 226682,
+        "llm_calls": 9,
+        "retrieval_calls": 8,
+        "github_calls": null,
+        "critic_iterations": null,
+        "cache_hits": 0,
+        "cache_misses": 8,
+        "provider_failures": 2,
+        "provider_fallbacks": 2
+      },
+      "errors": [
+        "'NoneType' object has no attribute 'citations'"
+      ]
+    },
+    {
+      "case_id": "relational-database",
+      "query": "relational database for a new SaaS backend",
+      "expected_tools": [
+        "PostgreSQL",
+        "MySQL",
+        "SQLite",
+        "CockroachDB"
+      ],
+      "predicted_tools": [],
+      "recommended_tool": "",
+      "metrics": {
+        "tool_precision": 0.0,
+        "tool_recall": 0.0,
+        "field_accuracy": 0.0,
+        "constraint_fit": 0.0,
+        "citation_coverage": 0.0,
+        "citation_valid_rate": 1.0
+      },
+      "judge": {
+        "citation_faithfulness": null,
+        "recommendation_quality": 1.0,
+        "rationale": "The report JSON is empty and contains no citations, sections, or recommended tools. Therefore, citation faithfulness cannot be evaluated, and the recommendation quality is at the absolute minimum because no recommendation or useful content is provided."
+      },
+      "run": {
+        "success": false,
+        "duration_ms": 96243,
+        "llm_calls": 18,
+        "retrieval_calls": 16,
+        "github_calls": null,
+        "critic_iterations": null,
+        "cache_hits": 6,
+        "cache_misses": 10,
+        "provider_failures": 1,
+        "provider_fallbacks": 1
+      },
+      "errors": [
+        "'NoneType' object has no attribute 'query' and no __dict__ for setting new attributes"
+      ]
+    },
+    {
+      "case_id": "llm-framework",
+      "query": "framework for building a production RAG application",
+      "expected_tools": [
+        "LangChain",
+        "LlamaIndex",
+        "Haystack",
+        "DSPy"
+      ],
+      "predicted_tools": [],
+      "recommended_tool": "",
+      "metrics": {
+        "tool_precision": 0.0,
+        "tool_recall": 0.0,
+        "field_accuracy": null,
+        "constraint_fit": 0.0,
+        "citation_coverage": 0.0,
+        "citation_valid_rate": 1.0
+      },
+      "judge": {
+        "citation_faithfulness": null,
+        "recommendation_quality": 1.0,
+        "rationale": "The report JSON is empty and contains no citations, sections, or recommendations to evaluate. Therefore, citation faithfulness cannot be assessed, and the recommendation quality is at the lowest level because no recommendation was provided for the given query and expected tools."
+      },
+      "run": {
+        "success": false,
+        "duration_ms": 91784,
+        "llm_calls": 16,
+        "retrieval_calls": 14,
+        "github_calls": null,
+        "critic_iterations": null,
+        "cache_hits": 8,
+        "cache_misses": 6,
+        "provider_failures": 0,
+        "provider_fallbacks": 0
+      },
+      "errors": [
+        "'NoneType' object has no attribute 'query' and no __dict__ for setting new attributes"
+      ]
+    },
+    {
+      "case_id": "logging-stack",
+      "query": "logging stack for a containerized backend service",
+      "expected_tools": [
+        "Grafana Loki",
+        "ELK Stack",
+        "Datadog",
+        "Better Stack"
+      ],
+      "predicted_tools": [],
+      "recommended_tool": "",
+      "metrics": {
+        "tool_precision": 0.0,
+        "tool_recall": 0.0,
+        "field_accuracy": null,
+        "constraint_fit": 1.0,
+        "citation_coverage": 0.0,
+        "citation_valid_rate": 1.0
+      },
+      "judge": {
+        "citation_faithfulness": null,
+        "recommendation_quality": 1.0,
+        "rationale": "The report JSON is empty and contains no citations, sections, or recommended tools. However, since there are no claims made, there is nothing to contradict the source. I will assign a neutral/low score for quality due to the lack of content."
+      },
+      "run": {
+        "success": false,
+        "duration_ms": 109247,
+        "llm_calls": 20,
+        "retrieval_calls": 18,
+        "github_calls": null,
+        "critic_iterations": null,
+        "cache_hits": 10,
+        "cache_misses": 8,
+        "provider_failures": 0,
+        "provider_fallbacks": 0
+      },
+      "errors": [
+        "'NoneType' object has no attribute 'query' and no __dict__ for setting new attributes"
+      ]
+    },
+    {
+      "case_id": "mobile-backend",
+      "query": "backend-as-a-service for a small mobile app",
+      "expected_tools": [
+        "Firebase",
+        "Supabase",
+        "Appwrite",
+        "Convex"
+      ],
+      "predicted_tools": [],
+      "recommended_tool": "",
+      "metrics": {
+        "tool_precision": 0.0,
+        "tool_recall": 0.0,
+        "field_accuracy": 0.0,
+        "constraint_fit": 0.0,
+        "citation_coverage": 0.0,
+        "citation_valid_rate": 1.0
+      },
+      "judge": {
+        "citation_faithfulness": 0.0,
+        "recommendation_quality": 1.0,
+        "rationale": "The report JSON is completely empty (no sections, no citations, no recommendations). Therefore, citation faithfulness cannot be evaluated, and recommendation quality is at the minimum level."
+      },
+      "run": {
+        "success": false,
+        "duration_ms": 101066,
+        "llm_calls": 20,
+        "retrieval_calls": 18,
+        "github_calls": null,
+        "critic_iterations": null,
+        "cache_hits": 10,
+        "cache_misses": 8,
+        "provider_failures": 0,
+        "provider_fallbacks": 0
+      },
+      "errors": [
+        "'NoneType' object has no attribute 'query' and no __dict__ for setting new attributes"
+      ]
+    }
+  ]
+}

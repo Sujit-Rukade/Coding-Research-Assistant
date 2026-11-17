@@ -1,0 +1,170 @@
+# Benchmarks
+
+Live evaluation results on the full 16-case golden dataset. Every number below
+comes from a committed artifact under `evals/live/` — report JSON, Markdown
+summary, and a `manifest.json` recording the git commit, dataset SHA-256, model,
+provider, and exact command.
+
+## Methodology
+
+- **Dataset:** `evals/dataset/golden.json` — 16 cases
+  (SHA-256 `80a9e83e…b13c4`, see each run's `manifest.json`)
+- **Model:** `gemini-3.5-flash-lite` via `google_genai` (free tier)
+- **Retrieval:** `auto` (DDG/trafilatura primary, Firecrawl fallback)
+- **Judge:** `--judge model` (LLM-as-judge for faithfulness/quality scores)
+- **Pacing:** `LLM_REQUESTS_PER_MINUTE=15`
+- **Command:** `uv run devtool-scout evals run --subset full --judge model --output-dir evals/live/<date>/run-N`
+
+## Results
+
+Strict metrics from `report.json`; **lenient** and **valid-rec** values are
+re-scored from the same stored cases (`rescored_metrics.json` in each run dir)
+using `tool_names_match` — see "Metric definitions" below.
+
+| Metric | run-1 (before fix) | run-2 (after fix) |
+|---|---|---|
+| Run completion rate | 12.5% (2/16) | 100% (16/16) |
+| **Valid recommendation rate** | — | **93.75%** (15/16; 1 case emitted `None`) |
+| Tool recall (exact) | 0.109 | 0.464 |
+| **Tool recall (lenient)** | 0.125 | **0.562** |
+| Tool precision (exact) | 0.100 | 0.484 |
+| Tool precision (lenient) | 0.113 | 0.575 |
+| Citation coverage | 0.062 | **0.875** |
+| Citation valid rate | 1.000 | 1.000 |
+| Citation faithfulness (judge) | 0.500 | 0.898 |
+| Recommendation quality (judge, /5) | 1.44 | 2.58 |
+| Mean duration | 107s | 158s |
+| p50 duration | 101s | 126s |
+| p95 duration | 227s | 923s |
+| Total LLM calls | 261 | 192 |
+| Total retrieval calls | 232 | 160 |
+| Cache hits | 108 | 42 |
+| Provider fallbacks | 9 | 5 |
+| Critic iterations | 4 | 26 |
+
+Artifacts: `evals/live/2026-11-17/run-1/`, `evals/live/2026-11-17/run-2/`
+(`report.json`, `report.md`, `manifest.json`, `rescored_metrics.json` each).
+
+## Metric definitions
+
+- **Run completion rate** — fraction of cases where the graph finished without
+  an exception (includes degraded/fallback reports).
+- **Valid recommendation rate** — of completed runs, fraction whose
+  `recommended_tool` is a real tool name (not `None`/"No recommendation").
+  This is the stricter, more honest "did it actually answer" number.
+- **Tool recall/precision (exact)** — set match after alphanumeric
+  normalization only.
+- **Tool recall/precision (lenient)** — credits tool-family identification:
+  token-subset or ≥4-char-prefix equivalence ("GitLab CI" ≡ "GitLab CI/CD",
+  "Chroma" ≡ "ChromaDB", "Traefik" ≡ "Traefik Proxy"). Both numbers are
+  reported — the exact↔lenient gap quantifies how much of a "miss" is naming
+  surface-form vs a genuinely wrong/missing tool.
+
+## Critic A/B benchmark (`gemini-3.1-flash-lite`, same dataset/config)
+
+Controlled comparison of the bounded critic: `MAX_RESEARCH_ATTEMPTS=1`
+(single pass, no requeue) vs `=2` (default, one requeue round).
+
+| Metric | critic-off | critic-on | Delta |
+|---|---|---|---|
+| Run completion rate | 100% (16/16) | 100% (16/16) | 0 |
+| Valid recommendation rate | 93.75% | 93.75% | 0 |
+| Tool recall (exact) | 0.526 | 0.526 | 0 |
+| Tool recall (lenient) | 0.719 | 0.719 | 0 |
+| Tool precision (exact) | 0.424 | 0.430 | +0.006 |
+| Tool precision (lenient) | 0.596 | 0.592 | −0.004 |
+| Field accuracy | 0.575 | 0.575 | 0 |
+| Constraint fit | 0.813 | 0.813 | 0 |
+| Citation coverage | 1.000 | 1.000 | 0 |
+| Citation faithfulness (judge) | 0.889 | 0.821 | −0.068 |
+| Recommendation quality (judge, /5) | 3.94 | 4.09 | +0.16 |
+| Mean duration | 70.5s | 80.0s | **+13.5%** |
+| p50 duration | 73.2s | 74.5s | +1.8% |
+| Total LLM calls | 182 | 206 | **+13.2%** |
+| Total retrieval calls | 150 | 174 | +16.0% |
+| Critic iterations | 16 | 22 | 6 requeues |
+
+**Verdict:** on this model, the critic's measurable benefit is ~zero —
+6 cases triggered requeues and **no case-level metric changed**. Root cause:
+retries run at `temperature=0` against the *same* scraped content, so a `None`
+structured-output failure deterministically reproduces itself. The critic
+rescues *stochastic* failures (run-2's earlier `gemini-3.5-flash-lite` run
+showed real rescues: Milvus 0.5→0.8, Pinecone 0.5→0.7), not systematic ones.
+
+**Engineering takeaway:** the bound is what makes this safe — worst case is one
+extra worker pass (+13% calls), not an unbounded retry loop. To make retries
+*productive*, they need diversity: a different source URL, non-zero
+temperature, or a modified prompt — not an identical re-invocation.
+
+Artifacts: `evals/live/2026-11-17/critic-off/`, `evals/live/2026-11-17/critic-on/`.
+
+
+## What run-1 found (and why run-2 improved)
+
+Run-1 was executed against code at commit `d1d1076` before the structured-output
+robustness fix. The eval harness recorded the failures rather than hiding them —
+this is the harness working as intended:
+
+1. **`None` structured output crashed nodes.** The weaker model intermittently
+   returns `None` from `with_structured_output` instead of a validated model.
+   `planner` (`plan.candidate_tools`), `_extract_citations`
+   (`extraction.citations`), and `synthesizer` (`report.query`) each
+   dereferenced the result unconditionally. 14/16 cases died on this.
+2. **Required `Citation.id` discarded valid citations.** The model omitted the
+   `id` field; Pydantic validation rejected the entire `CitationExtraction`,
+   so `citation_count=0` and evidence scores stayed below the critic threshold.
+
+Fixes (same uncommitted change, in `agents/nodes.py` and `models.py`):
+
+- `isinstance` guards after every `with_structured_output` call — a `None` or
+  wrong-typed result falls back to the node's existing degraded path instead of
+  crashing the case.
+- `Citation.id: str = ""` — IDs are reassigned deterministically
+  (`{tool}-C{n}`) downstream anyway, so a missing field no longer nukes the
+  whole extraction.
+
+Result: 14 failed cases → 0, citation coverage 6% → 88%, and the critic now
+actually requeues weak tools (4 → 26 requeue events) instead of crashing
+before it runs.
+
+## Honest limitations
+
+- **Only 2 repetitions, not the planned 3** — the Gemini free-tier daily quota
+  (500 requests/day for this model) was exhausted during rep 2's final case.
+  The last case completed via fallback after planner 429s and is counted
+  honestly (it scored poorly: recall 0).
+- **Judge scores use the same model family** as the system under test — a known
+  self-grading bias. `citation_faithfulness` and `recommendation_quality`
+  should be read as directional, not absolute.
+- **p95 of run-2 (923s) is inflated** by provider retry delays on the final
+  quota-degraded case. p50 (126s) is the more representative latency number.
+- **Manifest `git_commit` is `d1d1076` for both runs** — the fix was
+  uncommitted at benchmark time, so the commit SHA does not distinguish them.
+  The code delta is described above; future benchmark runs should be committed
+  first.
+- **Tool recall of ~0.46 reflects label strictness**, not just agent quality:
+  the planner is free to choose any 5 tools, and credit requires exact-name
+  matches against the golden labels (e.g. planner picked "GitLab CI/CD" where
+  the label says "GitLab CI").
+- run-1 and run-2 differ in *both* code and cache warmth — the improvement is
+  primarily attributable to the fix (crash elimination), but the artifacts are
+  reported as-is without a controlled ablation.
+
+## How to reproduce
+
+```bash
+export GEMINI_MODEL=gemini-3.5-flash-lite LLM_REQUESTS_PER_MINUTE=15
+uv run devtool-scout evals run --subset full --judge model --output-dir evals/live/<today>/run-N
+
+# Critic A/B (used gemini-3.1-flash-lite):
+export GEMINI_MODEL=gemini-3.1-flash-lite LLM_REQUESTS_PER_MINUTE=10
+MAX_RESEARCH_ATTEMPTS=1 uv run devtool-scout evals run --subset full --judge model --output-dir evals/live/<today>/critic-off
+MAX_RESEARCH_ATTEMPTS=2 uv run devtool-scout evals run --subset full --judge model --output-dir evals/live/<today>/critic-on
+```
+
+Requires `GOOGLE_API_KEY` (or `GEMINI_API_KEY`) in `.env`. Free-tier daily quota
+is **per model** — `gemini-3.5-flash-lite` allows ~2 full runs/day at ~190-260
+LLM calls per run; when it exhausts, another model (e.g. `gemini-3.1-flash-lite`)
+has a separate bucket, but results across models are **not** directly
+comparable (the A/B used a different model than run-1/run-2 and shows
+markedly better structured-output compliance).

@@ -1,0 +1,107 @@
+{
+  "rescored_with": "tool_names_match (token-subset/>=4-char prefix) + recommendation_is_valid",
+  "source_report": "report.json",
+  "cases": 16,
+  "tool_precision_lenient": 0.1125,
+  "tool_recall_lenient": 0.125,
+  "valid_recommendation_rate": 1.0,
+  "successful_cases": 2,
+  "per_case": [
+    {
+      "case_id": "smoke-backend-frameworks",
+      "tool_precision_lenient": 0.0,
+      "tool_recall_lenient": 0.0,
+      "recommendation_valid": false
+    },
+    {
+      "case_id": "smoke-vector-db-rag",
+      "tool_precision_lenient": 0.0,
+      "tool_recall_lenient": 0.0,
+      "recommendation_valid": false
+    },
+    {
+      "case_id": "smoke-auth-provider",
+      "tool_precision_lenient": 0.0,
+      "tool_recall_lenient": 0.0,
+      "recommendation_valid": false
+    },
+    {
+      "case_id": "smoke-observability",
+      "tool_precision_lenient": 0.0,
+      "tool_recall_lenient": 0.0,
+      "recommendation_valid": false
+    },
+    {
+      "case_id": "smoke-ci-tools",
+      "tool_precision_lenient": 0.0,
+      "tool_recall_lenient": 0.0,
+      "recommendation_valid": false
+    },
+    {
+      "case_id": "python-orm",
+      "tool_precision_lenient": 0.8,
+      "tool_recall_lenient": 1.0,
+      "recommendation_valid": true
+    },
+    {
+      "case_id": "api-gateway",
+      "tool_precision_lenient": 0.0,
+      "tool_recall_lenient": 0.0,
+      "recommendation_valid": false
+    },
+    {
+      "case_id": "testing-framework",
+      "tool_precision_lenient": 0.0,
+      "tool_recall_lenient": 0.0,
+      "recommendation_valid": false
+    },
+    {
+      "case_id": "message-queue",
+      "tool_precision_lenient": 0.0,
+      "tool_recall_lenient": 0.0,
+      "recommendation_valid": false
+    },
+    {
+      "case_id": "deployment-platform",
+      "tool_precision_lenient": 1.0,
+      "tool_recall_lenient": 1.0,
+      "recommendation_valid": true
+    },
+    {
+      "case_id": "frontend-framework",
+      "tool_precision_lenient": 0.0,
+      "tool_recall_lenient": 0.0,
+      "recommendation_valid": false
+    },
+    {
+      "case_id": "python-package-manager",
+      "tool_precision_lenient": 0.0,
+      "tool_recall_lenient": 0.0,
+      "recommendation_valid": false
+    },
+    {
+      "case_id": "relational-database",
+      "tool_precision_lenient": 0.0,
+      "tool_recall_lenient": 0.0,
+      "recommendation_valid": false
+    },
+    {
+      "case_id": "llm-framework",
+      "tool_precision_lenient": 0.0,
+      "tool_recall_lenient": 0.0,
+      "recommendation_valid": false
+    },
+    {
+      "case_id": "logging-stack",
+      "tool_precision_lenient": 0.0,
+      "tool_recall_lenient": 0.0,
+      "recommendation_valid": false
+    },
+    {
+      "case_id": "mobile-backend",
+      "tool_precision_lenient": 0.0,
+      "tool_recall_lenient": 0.0,
+      "recommendation_valid": false
+    }
+  ]
+}

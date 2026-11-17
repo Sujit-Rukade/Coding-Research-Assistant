@@ -1,0 +1,232 @@
+[
+  {
+    "id": "smoke-backend-frameworks",
+    "subset": "smoke",
+    "query": "best Python backend framework for APIs",
+    "expected_tools": ["FastAPI", "Django", "Flask"],
+    "offline_expected_tools": ["ToolAlpha", "ToolBeta"],
+    "must_include": [],
+    "must_exclude": [],
+    "expected_fields": {
+      "FastAPI": {
+        "pricing_model": "Free",
+        "is_open_source": true,
+        "api_available": true
+      },
+      "Django": {
+        "pricing_model": "Free",
+        "is_open_source": true
+      }
+    },
+    "offline_expected_fields": {
+      "ToolAlpha": {
+        "pricing_model": "Freemium",
+        "is_open_source": true,
+        "api_available": true
+      }
+    }
+  },
+  {
+    "id": "smoke-vector-db-rag",
+    "subset": "smoke",
+    "query": "best vector database for a Python RAG application",
+    "expected_tools": ["Qdrant", "Weaviate", "Pinecone", "pgvector"],
+    "offline_expected_tools": ["ToolAlpha", "ToolBeta"],
+    "must_include": [],
+    "must_exclude": [],
+    "expected_fields": {
+      "Qdrant": {
+        "pricing_model": "Freemium",
+        "is_open_source": true,
+        "api_available": true
+      }
+    },
+    "offline_expected_fields": {
+      "ToolAlpha": {
+        "pricing_model": "Freemium",
+        "is_open_source": true,
+        "api_available": true
+      }
+    }
+  },
+  {
+    "id": "smoke-auth-provider",
+    "subset": "smoke",
+    "query": "authentication provider for a small SaaS application",
+    "expected_tools": ["Clerk", "Auth0", "Supabase Auth", "Firebase Auth"],
+    "offline_expected_tools": ["ToolAlpha", "ToolBeta"],
+    "must_include": [],
+    "must_exclude": [],
+    "expected_fields": {},
+    "offline_expected_fields": {
+      "ToolAlpha": {
+        "pricing_model": "Freemium",
+        "api_available": true
+      }
+    }
+  },
+  {
+    "id": "smoke-observability",
+    "subset": "smoke",
+    "query": "observability tool for a small backend service",
+    "expected_tools": ["Sentry", "Grafana", "Datadog", "Better Stack"],
+    "offline_expected_tools": ["ToolAlpha", "ToolBeta"],
+    "must_include": [],
+    "must_exclude": [],
+    "expected_fields": {},
+    "offline_expected_fields": {
+      "ToolAlpha": {
+        "pricing_model": "Freemium",
+        "api_available": true
+      }
+    }
+  },
+  {
+    "id": "smoke-ci-tools",
+    "subset": "smoke",
+    "query": "CI tool for a small Python project",
+    "expected_tools": ["GitHub Actions", "CircleCI", "Buildkite", "GitLab CI"],
+    "offline_expected_tools": ["ToolAlpha", "ToolBeta"],
+    "must_include": [],
+    "must_exclude": [],
+    "expected_fields": {},
+    "offline_expected_fields": {
+      "ToolAlpha": {
+        "pricing_model": "Freemium",
+        "api_available": true
+      }
+    }
+  },
+  {
+    "id": "python-orm",
+    "subset": "full",
+    "query": "best ORM for a production Python application",
+    "expected_tools": ["SQLAlchemy", "Django ORM", "Prisma", "Tortoise ORM"],
+    "must_include": ["SQLAlchemy"],
+    "must_exclude": ["Oracle"],
+    "expected_fields": {
+      "SQLAlchemy": {
+        "pricing_model": "Free",
+        "is_open_source": true,
+        "api_available": true
+      }
+    }
+  },
+  {
+    "id": "api-gateway",
+    "subset": "full",
+    "query": "API gateway for a small microservices deployment",
+    "expected_tools": ["Kong", "Tyk", "NGINX", "AWS API Gateway"],
+    "must_include": ["Kong"],
+    "must_exclude": [],
+    "expected_fields": {}
+  },
+  {
+    "id": "testing-framework",
+    "subset": "full",
+    "query": "testing framework for a Python and JavaScript monorepo",
+    "expected_tools": ["pytest", "Jest", "Playwright", "Vitest"],
+    "must_include": ["pytest"],
+    "must_exclude": [],
+    "expected_fields": {
+      "pytest": {
+        "pricing_model": "Free",
+        "is_open_source": true
+      }
+    }
+  },
+  {
+    "id": "message-queue",
+    "subset": "full",
+    "query": "message queue for background jobs in a Python service",
+    "expected_tools": ["RabbitMQ", "Kafka", "Redis Streams", "Celery"],
+    "must_include": ["RabbitMQ", "Celery"],
+    "must_exclude": [],
+    "expected_fields": {}
+  },
+  {
+    "id": "deployment-platform",
+    "subset": "full",
+    "query": "deployment platform for a small full-stack startup app",
+    "expected_tools": ["Vercel", "Railway", "Fly.io", "Render"],
+    "must_include": [],
+    "must_exclude": ["Kubernetes"],
+    "expected_fields": {}
+  },
+  {
+    "id": "frontend-framework",
+    "subset": "full",
+    "query": "frontend framework for a dashboard-heavy SaaS product",
+    "expected_tools": ["React", "Vue", "Svelte", "Angular"],
+    "must_include": ["React"],
+    "must_exclude": [],
+    "expected_fields": {
+      "React": {
+        "pricing_model": "Free",
+        "is_open_source": true
+      }
+    }
+  },
+  {
+    "id": "python-package-manager",
+    "subset": "full",
+    "query": "Python package manager for a fast modern project",
+    "expected_tools": ["uv", "Poetry", "pip", "PDM"],
+    "must_include": ["uv"],
+    "must_exclude": [],
+    "expected_fields": {
+      "uv": {
+        "pricing_model": "Free",
+        "is_open_source": true
+      }
+    }
+  },
+  {
+    "id": "relational-database",
+    "subset": "full",
+    "query": "relational database for a new SaaS backend",
+    "expected_tools": ["PostgreSQL", "MySQL", "SQLite", "CockroachDB"],
+    "must_include": ["PostgreSQL"],
+    "must_exclude": [],
+    "expected_fields": {
+      "PostgreSQL": {
+        "pricing_model": "Free",
+        "is_open_source": true,
+        "api_available": true
+      }
+    }
+  },
+  {
+    "id": "llm-framework",
+    "subset": "full",
+    "query": "framework for building a production RAG application",
+    "expected_tools": ["LangChain", "LlamaIndex", "Haystack", "DSPy"],
+    "must_include": ["LangChain", "LlamaIndex"],
+    "must_exclude": [],
+    "expected_fields": {}
+  },
+  {
+    "id": "logging-stack",
+    "subset": "full",
+    "query": "logging stack for a containerized backend service",
+    "expected_tools": ["Grafana Loki", "ELK Stack", "Datadog", "Better Stack"],
+    "must_include": [],
+    "must_exclude": [],
+    "expected_fields": {}
+  },
+  {
+    "id": "mobile-backend",
+    "subset": "full",
+    "query": "backend-as-a-service for a small mobile app",
+    "expected_tools": ["Firebase", "Supabase", "Appwrite", "Convex"],
+    "must_include": ["Supabase"],
+    "must_exclude": [],
+    "expected_fields": {
+      "Supabase": {
+        "pricing_model": "Freemium",
+        "is_open_source": true,
+        "api_available": true
+      }
+    }
+  }
+]
