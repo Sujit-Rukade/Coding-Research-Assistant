@@ -36,6 +36,7 @@ devtool-scout = "devtool_scout.cli:app"
 dev = [
     "mypy>=1.15,<2",
     "pytest>=8.3,<9",
+    "pytest-cov>=7.1.0",
     "ruff>=0.11,<0.13",
     "vcrpy>=7,<8",
 ]
@@ -65,3 +66,14 @@ warn_unused_configs = true
 [[tool.mypy.overrides]]
 module = ["firecrawl", "diskcache"]
 ignore_missing_imports = true
+
+[tool.coverage.run]
+branch = true
+source = ["src"]
+
+[tool.coverage.report]
+exclude_also = [
+    "if __name__ == \"__main__\":",
+]
+show_missing = true
+fail_under = 70

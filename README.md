@@ -12,7 +12,8 @@ It is intentionally built like a small AI platform project rather than a prompt-
 - **Evaluation:** 16-case golden dataset, deterministic metrics, judge scoring, JSON/Markdown reports, CI regression gate
 - **Service shape:** FastAPI background jobs, status polling, and replayable SSE progress events
 - **Cost awareness:** runs end-to-end on a `$0` local/free stack with `ddgs`, `httpx`, and `trafilatura`; Firecrawl is optional
-- **Testability:** deterministic offline LLM/retrieval/GitHub fixtures, cassette-backed HTTP replay, strict typing
+- **Testability:** deterministic offline LLM/retrieval/GitHub fixtures, cassette-backed HTTP replay, strict typing — **79% branch coverage**, 70% floor enforced in CI
+- **Measured caching:** retrieval cache A/B (no LLM calls) shows **100% of repeat provider calls eliminated**, mean retrieval latency 3.2s → 0.1ms warm (`evals/live/cache-ab/`)
 
 ## Architecture
 
@@ -207,7 +208,9 @@ Artifacts with full provenance (git commit, dataset SHA-256, model, command):
 for methodology, limitations, and two measured stories — a run on unfixed code
 scored 12.5% success and surfaced the structured-output bugs the fix resolved,
 and a critic A/B (`critic-off/` vs `critic-on/`) quantified the bounded critic
-at +13% LLM calls/latency for ~zero rescue on deterministic failures.
+at +13% LLM calls/latency for ~zero rescue on deterministic failures. A
+retrieval-layer cache A/B (`evals/live/cache-ab/`) measured 100% of repeat
+provider calls avoided and ~100% latency reduction on warm lookups.
 
 ### Committed offline smoke baseline (CI gate)
 

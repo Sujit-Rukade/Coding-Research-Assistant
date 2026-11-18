@@ -23,8 +23,8 @@ jobs:
       - name: Typecheck
         run: uv run mypy
 
-      - name: Test
-        run: uv run pytest
+      - name: Test (with coverage floor)
+        run: uv run pytest --cov=devtool_scout --cov-report=term-missing
 
       - name: Eval gate
         run: uv run devtool-scout evals run --subset smoke --offline --judge offline --gate

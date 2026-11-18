@@ -98,6 +98,31 @@ temperature, or a modified prompt — not an identical re-invocation.
 
 Artifacts: `evals/live/2026-11-17/critic-off/`, `evals/live/2026-11-17/critic-on/`.
 
+## Retrieval cache A/B benchmark (no LLM calls)
+
+Measured the cache at the layer where it operates — `RetrievalService.search` /
+`.scrape` — rather than end-to-end, so the result is not confounded by LLM
+latency. Workload: 12 tool searches + 2 scrapes each, run twice against one
+cache dir (`evals/live/cache-ab/`).
+
+| Metric | Cold | Warm |
+|---|---:|---:|
+| Provider calls (cache misses) | 36 | 0 |
+| Cache hits | 0 | 36 |
+| Mean call latency | 3184.6 ms | 0.1 ms |
+| p50 call latency | 865.9 ms | 0.1 ms |
+| Search mean | 7915.4 ms | 0.1 ms |
+| Scrape mean | 819.2 ms | 0.1 ms |
+
+**100% of repeat provider calls avoided; mean latency 3.2s → 0.1ms.** The cold
+leg also organically captured 1 provider failure rescued by fallback — the
+same mechanism that appears in the eval run stats.
+
+Scope note: this measures *repeated* workloads. Real eval runs mix new and
+repeat queries; observed end-to-end cache hit rates were 108/232 calls
+(run-1), 42/160 (run-2), ~8/case (critic runs) — the per-run manifests carry
+those numbers.
+
 
 ## What run-1 found (and why run-2 improved)
 
@@ -165,6 +190,10 @@ uv run devtool-scout evals run --subset full --judge model --output-dir evals/li
 export GEMINI_MODEL=gemini-3.1-flash-lite LLM_REQUESTS_PER_MINUTE=10
 MAX_RESEARCH_ATTEMPTS=1 uv run devtool-scout evals run --subset full --judge model --output-dir evals/live/<today>/critic-off
 MAX_RESEARCH_ATTEMPTS=2 uv run devtool-scout evals run --subset full --judge model --output-dir evals/live/<today>/critic-on
+
+# Cache A/B (no API keys needed beyond retrieval; ~4 min):
+rm -rf .cache/devtool_scout/cache-bench
+uv run python -m devtool_scout.evals.cache_bench --output evals/live/cache-ab
 ```
 
 Requires `GOOGLE_API_KEY` (or `GEMINI_API_KEY`) in `.env`. Free-tier daily quota

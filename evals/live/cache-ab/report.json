@@ -1,0 +1,492 @@
+{
+  "generated_at": "2026-11-18T00:02:37.615522+00:00",
+  "git_commit": "33cd251f767cbab32a9361d1031441ce0361ec42",
+  "cache_dir": ".cache/devtool_scout/cache-bench",
+  "retrieval_provider": "auto",
+  "tools": [
+    "FastAPI",
+    "Qdrant",
+    "Clerk",
+    "Datadog",
+    "GitHub Actions",
+    "SQLAlchemy",
+    "Traefik",
+    "Pytest",
+    "Celery",
+    "Render",
+    "React",
+    "PostgreSQL"
+  ],
+  "legs": {
+    "cold": {
+      "calls": 36,
+      "cache_hits": 0,
+      "cache_misses": 36,
+      "provider_failures": 1,
+      "provider_fallbacks": 1,
+      "searches": 12,
+      "scrapes": 24,
+      "mean_ms": 3184.6,
+      "p50_ms": 865.9,
+      "search_mean_ms": 7915.4,
+      "scrape_mean_ms": 819.2
+    },
+    "warm": {
+      "calls": 36,
+      "cache_hits": 36,
+      "cache_misses": 0,
+      "provider_failures": 0,
+      "provider_fallbacks": 0,
+      "searches": 12,
+      "scrapes": 24,
+      "mean_ms": 0.1,
+      "p50_ms": 0.1,
+      "search_mean_ms": 0.1,
+      "scrape_mean_ms": 0.1
+    }
+  },
+  "delta": {
+    "provider_calls_cold": 36,
+    "provider_calls_warm": 0,
+    "provider_calls_avoided_pct": 100.0,
+    "mean_latency_reduction_pct": 100.0
+  },
+  "calls": {
+    "cold": [
+      {
+        "op": "search",
+        "query": "FastAPI official site",
+        "duration_ms": 12426.5,
+        "results": 5
+      },
+      {
+        "op": "scrape",
+        "url": "https://fastapi.tiangolo.com/",
+        "duration_ms": 556.6,
+        "success": true
+      },
+      {
+        "op": "scrape",
+        "url": "https://fastapi.tiangolo.com/tutorial/",
+        "duration_ms": 211.3,
+        "success": true
+      },
+      {
+        "op": "search",
+        "query": "Qdrant official site",
+        "duration_ms": 12498.8,
+        "results": 5
+      },
+      {
+        "op": "scrape",
+        "url": "https://qdrant.tech/documentation/",
+        "duration_ms": 625.5,
+        "success": true
+      },
+      {
+        "op": "scrape",
+        "url": "https://github.com/qdrant/qdrant",
+        "duration_ms": 810.4,
+        "success": true
+      },
+      {
+        "op": "search",
+        "query": "Clerk official site",
+        "duration_ms": 3128.9,
+        "results": 5
+      },
+      {
+        "op": "scrape",
+        "url": "https://clerk.com/",
+        "duration_ms": 722.8,
+        "success": true
+      },
+      {
+        "op": "scrape",
+        "url": "https://www.miamidadeclerk.gov/clerk/home.page",
+        "duration_ms": 1822.9,
+        "success": true
+      },
+      {
+        "op": "search",
+        "query": "Datadog official site",
+        "duration_ms": 2713.3,
+        "results": 5
+      },
+      {
+        "op": "scrape",
+        "url": "https://en.wikipedia.org/wiki/Datadog",
+        "duration_ms": 661.4,
+        "success": true
+      },
+      {
+        "op": "scrape",
+        "url": "https://www.datadoghq.com/",
+        "duration_ms": 865.9,
+        "success": true
+      },
+      {
+        "op": "search",
+        "query": "GitHub Actions official site",
+        "duration_ms": 2149.8,
+        "results": 5
+      },
+      {
+        "op": "scrape",
+        "url": "https://github.com/features/actions",
+        "duration_ms": 561.9,
+        "success": true
+      },
+      {
+        "op": "scrape",
+        "url": "https://github.com/actions",
+        "duration_ms": 1365.1,
+        "success": true
+      },
+      {
+        "op": "search",
+        "query": "SQLAlchemy official site",
+        "duration_ms": 11816.5,
+        "results": 5
+      },
+      {
+        "op": "scrape",
+        "url": "https://www.sqlalchemy.org/",
+        "duration_ms": 573.0,
+        "success": true
+      },
+      {
+        "op": "scrape",
+        "url": "https://docs.sqlalchemy.org/",
+        "duration_ms": 2556.8,
+        "success": true
+      },
+      {
+        "op": "search",
+        "query": "Traefik official site",
+        "duration_ms": 3281.5,
+        "results": 5
+      },
+      {
+        "op": "scrape",
+        "url": "https://en.wikipedia.org/wiki/Traefik_Proxy",
+        "duration_ms": 492.9,
+        "success": true
+      },
+      {
+        "op": "scrape",
+        "url": "https://traefik.io/traefik",
+        "duration_ms": 969.3,
+        "success": true
+      },
+      {
+        "op": "search",
+        "query": "Pytest official site",
+        "duration_ms": 10719.0,
+        "results": 5
+      },
+      {
+        "op": "scrape",
+        "url": "https://docs.pytest.org/",
+        "duration_ms": 617.0,
+        "success": true
+      },
+      {
+        "op": "scrape",
+        "url": "https://docs.pytest.org/en/6.2.x/getting-started.html",
+        "duration_ms": 220.1,
+        "success": true
+      },
+      {
+        "op": "search",
+        "query": "Celery official site",
+        "duration_ms": 8118.3,
+        "results": 5
+      },
+      {
+        "op": "scrape",
+        "url": "https://docs.celeryq.dev/en/stable/index.html",
+        "duration_ms": 205.2,
+        "success": true
+      },
+      {
+        "op": "scrape",
+        "url": "https://www.celery.com/",
+        "duration_ms": 955.2,
+        "success": true
+      },
+      {
+        "op": "search",
+        "query": "Render official site",
+        "duration_ms": 22221.3,
+        "results": 5
+      },
+      {
+        "op": "scrape",
+        "url": "https://render.com/",
+        "duration_ms": 1729.0,
+        "success": true
+      },
+      {
+        "op": "scrape",
+        "url": "https://www.rendernetworks.com/",
+        "duration_ms": 739.1,
+        "success": true
+      },
+      {
+        "op": "search",
+        "query": "React official site",
+        "duration_ms": 2583.2,
+        "results": 5
+      },
+      {
+        "op": "scrape",
+        "url": "https://react.dev/",
+        "duration_ms": 295.9,
+        "success": true
+      },
+      {
+        "op": "scrape",
+        "url": "https://legacy.reactjs.org/",
+        "duration_ms": 397.2,
+        "success": true
+      },
+      {
+        "op": "search",
+        "query": "PostgreSQL official site",
+        "duration_ms": 3327.3,
+        "results": 5
+      },
+      {
+        "op": "scrape",
+        "url": "https://www.postgresql.org/",
+        "duration_ms": 859.5,
+        "success": true
+      },
+      {
+        "op": "scrape",
+        "url": "https://www.postgresql.org/download/",
+        "duration_ms": 846.4,
+        "success": true
+      }
+    ],
+    "warm": [
+      {
+        "op": "search",
+        "query": "FastAPI official site",
+        "duration_ms": 0.5,
+        "results": 5
+      },
+      {
+        "op": "scrape",
+        "url": "https://fastapi.tiangolo.com/",
+        "duration_ms": 0.5,
+        "success": true
+      },
+      {
+        "op": "scrape",
+        "url": "https://fastapi.tiangolo.com/tutorial/",
+        "duration_ms": 0.2,
+        "success": true
+      },
+      {
+        "op": "search",
+        "query": "Qdrant official site",
+        "duration_ms": 0.2,
+        "results": 5
+      },
+      {
+        "op": "scrape",
+        "url": "https://qdrant.tech/documentation/",
+        "duration_ms": 0.2,
+        "success": true
+      },
+      {
+        "op": "scrape",
+        "url": "https://github.com/qdrant/qdrant",
+        "duration_ms": 0.2,
+        "success": true
+      },
+      {
+        "op": "search",
+        "query": "Clerk official site",
+        "duration_ms": 0.2,
+        "results": 5
+      },
+      {
+        "op": "scrape",
+        "url": "https://clerk.com/",
+        "duration_ms": 0.2,
+        "success": true
+      },
+      {
+        "op": "scrape",
+        "url": "https://www.miamidadeclerk.gov/clerk/home.page",
+        "duration_ms": 0.2,
+        "success": true
+      },
+      {
+        "op": "search",
+        "query": "Datadog official site",
+        "duration_ms": 0.2,
+        "results": 5
+      },
+      {
+        "op": "scrape",
+        "url": "https://en.wikipedia.org/wiki/Datadog",
+        "duration_ms": 0.2,
+        "success": true
+      },
+      {
+        "op": "scrape",
+        "url": "https://www.datadoghq.com/",
+        "duration_ms": 0.2,
+        "success": true
+      },
+      {
+        "op": "search",
+        "query": "GitHub Actions official site",
+        "duration_ms": 0.2,
+        "results": 5
+      },
+      {
+        "op": "scrape",
+        "url": "https://github.com/features/actions",
+        "duration_ms": 0.2,
+        "success": true
+      },
+      {
+        "op": "scrape",
+        "url": "https://github.com/actions",
+        "duration_ms": 0.2,
+        "success": true
+      },
+      {
+        "op": "search",
+        "query": "SQLAlchemy official site",
+        "duration_ms": 0.2,
+        "results": 5
+      },
+      {
+        "op": "scrape",
+        "url": "https://www.sqlalchemy.org/",
+        "duration_ms": 0.1,
+        "success": true
+      },
+      {
+        "op": "scrape",
+        "url": "https://docs.sqlalchemy.org/",
+        "duration_ms": 0.1,
+        "success": true
+      },
+      {
+        "op": "search",
+        "query": "Traefik official site",
+        "duration_ms": 0.0,
+        "results": 5
+      },
+      {
+        "op": "scrape",
+        "url": "https://en.wikipedia.org/wiki/Traefik_Proxy",
+        "duration_ms": 0.1,
+        "success": true
+      },
+      {
+        "op": "scrape",
+        "url": "https://traefik.io/traefik",
+        "duration_ms": 0.0,
+        "success": true
+      },
+      {
+        "op": "search",
+        "query": "Pytest official site",
+        "duration_ms": 0.0,
+        "results": 5
+      },
+      {
+        "op": "scrape",
+        "url": "https://docs.pytest.org/",
+        "duration_ms": 0.0,
+        "success": true
+      },
+      {
+        "op": "scrape",
+        "url": "https://docs.pytest.org/en/6.2.x/getting-started.html",
+        "duration_ms": 0.1,
+        "success": true
+      },
+      {
+        "op": "search",
+        "query": "Celery official site",
+        "duration_ms": 0.0,
+        "results": 5
+      },
+      {
+        "op": "scrape",
+        "url": "https://docs.celeryq.dev/en/stable/index.html",
+        "duration_ms": 0.0,
+        "success": true
+      },
+      {
+        "op": "scrape",
+        "url": "https://www.celery.com/",
+        "duration_ms": 0.0,
+        "success": true
+      },
+      {
+        "op": "search",
+        "query": "Render official site",
+        "duration_ms": 0.0,
+        "results": 5
+      },
+      {
+        "op": "scrape",
+        "url": "https://render.com/",
+        "duration_ms": 0.0,
+        "success": true
+      },
+      {
+        "op": "scrape",
+        "url": "https://www.rendernetworks.com/",
+        "duration_ms": 0.0,
+        "success": true
+      },
+      {
+        "op": "search",
+        "query": "React official site",
+        "duration_ms": 0.1,
+        "results": 5
+      },
+      {
+        "op": "scrape",
+        "url": "https://react.dev/",
+        "duration_ms": 0.0,
+        "success": true
+      },
+      {
+        "op": "scrape",
+        "url": "https://legacy.reactjs.org/",
+        "duration_ms": 0.0,
+        "success": true
+      },
+      {
+        "op": "search",
+        "query": "PostgreSQL official site",
+        "duration_ms": 0.0,
+        "results": 5
+      },
+      {
+        "op": "scrape",
+        "url": "https://www.postgresql.org/",
+        "duration_ms": 0.0,
+        "success": true
+      },
+      {
+        "op": "scrape",
+        "url": "https://www.postgresql.org/download/",
+        "duration_ms": 0.0,
+        "success": true
+      }
+    ]
+  }
+}
