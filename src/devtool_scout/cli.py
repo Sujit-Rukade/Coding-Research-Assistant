@@ -110,6 +110,14 @@ def evals_run(
         str,
         typer.Option("--judge", help="Judge mode: auto, model, offline, or none."),
     ] = "auto",
+    judge_model: Annotated[
+        str | None,
+        typer.Option(
+            "--judge-model",
+            help="Model the LLM judge uses (default: same as --model env). "
+            "Use a different model to reduce self-grading bias.",
+        ),
+    ] = None,
     gate: Annotated[
         bool,
         typer.Option(
@@ -133,6 +141,7 @@ def evals_run(
         settings=settings,
         dataset_path=dataset,
         judge_mode=judge,
+        judge_model=judge_model,
         command=" ".join(sys.argv),
     )
     report = harness.run(cast(Literal["smoke", "full"], subset))

@@ -175,6 +175,16 @@ Intent: score whether the recommendation is clear, justified, comparative, and c
 
 The offline judge validates that the scoring/reporting path works. It should not be interpreted as a strong factual judge.
 
+### Judge model
+
+By default a `model` judge shares the system model (`gemini_model` in settings).
+`--judge-model <name>` creates a separate LLM for the judge — useful for
+cross-model judging, which reduces self-grading bias (a weaker/different model
+judging the system output is less likely to share its failure modes). Judge
+calls are excluded from the run's `llm_calls` counter either way. The resolved
+judge model is recorded in `manifest.judge_model` — `null` for non-model
+judges.
+
 ## Commands
 
 ```bash
@@ -183,6 +193,9 @@ uv run devtool-scout evals run --subset smoke --offline --judge offline --gate
 
 # Full dataset with live providers and a model judge
 uv run devtool-scout evals run --subset full --judge model
+
+# Full dataset judged by a different model than the system under test
+uv run devtool-scout evals run --subset full --judge model --judge-model gemini-3.5-flash-lite
 
 # Write reports without gating
 uv run devtool-scout evals run --subset smoke --offline --judge offline

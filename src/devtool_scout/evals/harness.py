@@ -21,7 +21,7 @@ from .instrumentation import (
     git_commit,
     percentile,
 )
-from .judges import EvalJudge, build_judge
+from .judges import EvalJudge, LLMJudge, build_judge
 from .metrics import evaluate_case, predicted_tools_from_state
 from .models import (
     EvalCaseResult,
@@ -66,6 +66,7 @@ class EvalHarness:
         github: Any | None = None,
         judge: EvalJudge | None = None,
         judge_mode: str = "auto",
+        judge_model: str | None = None,
         command: str | None = None,
     ) -> None:
         self.settings = settings or get_settings()
@@ -75,10 +76,20 @@ class EvalHarness:
         self.llm = llm or create_llm(self.settings)
         self.retrieval = retrieval or self._build_retrieval()
         self.github = github or self._build_github()
+        # A separate judge model enables cross-model judging (reduces
+        # self-grading bias) and keeps judge calls off the graph's counter.
+        judge_llm = (
+            create_llm(self.settings, model=judge_model) if judge_model else None
+        )
         self.judge = judge or build_judge(
             judge_mode,
-            self.llm,
+            judge_llm or self.llm,
             offline=self.settings.devtool_scout_offline,
+        )
+        self.effective_judge_model = (
+            judge_model or self.settings.gemini_model
+            if isinstance(self.judge, LLMJudge)
+            else None
         )
         # Only graph LLM calls are counted; judge calls are eval overhead.
         self._counter = CallCounter()
@@ -293,6 +304,7 @@ class EvalHarness:
             model=self.settings.gemini_model,
             model_provider=self.settings.llm_provider,
             judge_mode=self.judge_mode,
+            judge_model=self.effective_judge_model,
             retrieval_provider=self.settings.retrieval_provider,
             python_version=platform.python_version(),
             command=self.command,

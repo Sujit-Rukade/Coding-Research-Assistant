@@ -212,3 +212,32 @@ def test_recommendation_is_valid() -> None:
     assert not recommendation_is_valid("")
     assert not recommendation_is_valid("None")
     assert not recommendation_is_valid("No recommendation")
+
+
+def test_eval_judge_model_recorded_in_manifest() -> None:
+    settings = Settings(devtool_scout_offline=True)
+    harness = EvalHarness(
+        settings=settings, judge_mode="model", judge_model="gemini-other-judge"
+    )
+    report = harness.run("smoke")
+
+    from devtool_scout.evals.judges import LLMJudge
+
+    assert isinstance(harness.judge, LLMJudge)
+    assert report.manifest.judge_model == "gemini-other-judge"
+
+
+def test_eval_judge_model_defaults_to_system_model() -> None:
+    settings = Settings(devtool_scout_offline=True)
+    harness = EvalHarness(settings=settings, judge_mode="model")
+    report = harness.run("smoke")
+
+    assert report.manifest.judge_model == settings.gemini_model
+
+
+def test_eval_judge_model_none_for_non_model_judges() -> None:
+    settings = Settings(devtool_scout_offline=True)
+    harness = EvalHarness(settings=settings, judge_mode="offline")
+    report = harness.run("smoke")
+
+    assert report.manifest.judge_model is None

@@ -163,13 +163,18 @@ class OfflineChatModel:
         return OfflineStructuredOutput(schema)
 
 
-def create_llm(settings: Settings | None = None, *, offline: bool | None = None) -> Any:
+def create_llm(
+    settings: Settings | None = None,
+    *,
+    offline: bool | None = None,
+    model: str | None = None,
+) -> Any:
     settings = settings or get_settings()
     use_offline = settings.devtool_scout_offline if offline is None else offline
     if use_offline:
         return OfflineChatModel()
 
-    model = settings.gemini_model.removeprefix("models/")
+    model = (model or settings.gemini_model).removeprefix("models/")
     kwargs: dict[str, Any] = {"temperature": settings.llm_temperature}
     if settings.llm_provider == "google_genai" and settings.google_key:
         kwargs["google_api_key"] = settings.google_key

@@ -160,7 +160,9 @@ before it runs.
   honestly (it scored poorly: recall 0).
 - **Judge scores use the same model family** as the system under test — a known
   self-grading bias. `citation_faithfulness` and `recommendation_quality`
-  should be read as directional, not absolute.
+  should be read as directional, not absolute. `--judge-model` now supports a
+  separate judge model; recorded runs predate it (their
+  `manifest.judge_model` is absent/`null`).
 - **p95 of run-2 (923s) is inflated** by provider retry delays on the final
   quota-degraded case. p50 (126s) is the more representative latency number.
 - **Manifest `git_commit` is `d1d1076` for all recorded runs** — the code was

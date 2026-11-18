@@ -1,10 +1,10 @@
 # DevTool Scout Evaluation Report
 
-- Generated at: `2026-11-17T23:46:08.572879+00:00`
+- Generated at: `2026-11-18T00:10:17.369374+00:00`
 - Subset: `smoke`
 - Model: `google_genai:gemini-3.8-flash`
 - Offline mode: `True`
-- Git commit: `d1d107696737febb1c5496f872337a9419d7b6e2`
+- Git commit: `d7badfdcdaee012ef682868f51c632bd4c484237`
 - Dataset SHA-256: `80a9e83efc39adcbbccf09ce82d3d64fee68811cdc510bb1eb68ad6af18b13c4`
 - Judge mode: `offline`
 - Retrieval provider: `auto`
@@ -26,9 +26,9 @@
 | Citation valid rate | 1.000 |
 | Citation faithfulness (judge) | 1.000 |
 | Recommendation quality (judge) | 4.000 |
-| Mean duration (ms) | 49.400 |
-| p50 duration (ms) | 7.000 |
-| p95 duration (ms) | 218.000 |
+| Mean duration (ms) | 32.600 |
+| p50 duration (ms) | 4.000 |
+| p95 duration (ms) | 147.000 |
 | Total LLM calls | 30 |
 | Total retrieval calls | 20 |
 | Cache hits | 0 |
@@ -39,8 +39,8 @@
 
 | Case | Status | ms | Expected | Predicted | Recommended | Recall | Precision | Field acc. | Citations | Errors |
 |---|---|---:|---|---|---|---:|---:|---:|---:|---|
-| smoke-backend-frameworks | ok | 218 | ToolAlpha, ToolBeta | ToolAlpha, ToolBeta | ToolAlpha | 1.000 | 1.000 | 1.000 | 1.000 | - |
-| smoke-vector-db-rag | ok | 9 | ToolAlpha, ToolBeta | ToolAlpha, ToolBeta | ToolAlpha | 1.000 | 1.000 | 1.000 | 1.000 | - |
-| smoke-auth-provider | ok | 7 | ToolAlpha, ToolBeta | ToolAlpha, ToolBeta | ToolAlpha | 1.000 | 1.000 | 1.000 | 1.000 | - |
-| smoke-observability | ok | 7 | ToolAlpha, ToolBeta | ToolAlpha, ToolBeta | ToolAlpha | 1.000 | 1.000 | 1.000 | 1.000 | - |
-| smoke-ci-tools | ok | 6 | ToolAlpha, ToolBeta | ToolAlpha, ToolBeta | ToolAlpha | 1.000 | 1.000 | 1.000 | 1.000 | - |
+| smoke-backend-frameworks | ok | 147 | ToolAlpha, ToolBeta | ToolAlpha, ToolBeta | ToolAlpha | 1.000 | 1.000 | 1.000 | 1.000 | - |
+| smoke-vector-db-rag | ok | 4 | ToolAlpha, ToolBeta | ToolAlpha, ToolBeta | ToolAlpha | 1.000 | 1.000 | 1.000 | 1.000 | - |
+| smoke-auth-provider | ok | 4 | ToolAlpha, ToolBeta | ToolAlpha, ToolBeta | ToolAlpha | 1.000 | 1.000 | 1.000 | 1.000 | - |
+| smoke-observability | ok | 4 | ToolAlpha, ToolBeta | ToolAlpha, ToolBeta | ToolAlpha | 1.000 | 1.000 | 1.000 | 1.000 | - |
+| smoke-ci-tools | ok | 4 | ToolAlpha, ToolBeta | ToolAlpha, ToolBeta | ToolAlpha | 1.000 | 1.000 | 1.000 | 1.000 | - |

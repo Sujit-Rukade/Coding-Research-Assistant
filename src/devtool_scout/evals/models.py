@@ -106,6 +106,7 @@ class EvalManifest(BaseModel):
     model: str
     model_provider: str
     judge_mode: str
+    judge_model: str | None = None
     retrieval_provider: str
     python_version: str
     command: str | None = None
