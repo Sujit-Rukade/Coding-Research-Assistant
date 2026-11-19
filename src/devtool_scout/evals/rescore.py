@@ -13,25 +13,7 @@ import sys
 from pathlib import Path
 from typing import Any
 
-from .metrics import recommendation_is_valid, tool_names_match
-
-
-def _lenient(expected: list[str], predicted: list[str]) -> tuple[float, float]:
-    expected_clean = [item for item in expected if item.strip()]
-    predicted_clean = [item for item in predicted if item.strip()]
-    if not expected_clean:
-        return 1.0, 1.0
-    recall = sum(
-        any(tool_names_match(exp, pred) for pred in predicted_clean)
-        for exp in expected_clean
-    ) / len(expected_clean)
-    if not predicted_clean:
-        return 0.0, recall
-    precision = sum(
-        any(tool_names_match(exp, pred) for exp in expected_clean)
-        for pred in predicted_clean
-    ) / len(predicted_clean)
-    return precision, recall
+from .metrics import _tool_metrics_lenient, recommendation_is_valid
 
 
 def rescore_report(report_path: Path) -> dict[str, Any]:
@@ -43,7 +25,7 @@ def rescore_report(report_path: Path) -> dict[str, Any]:
     successful = 0
     per_case: list[dict[str, Any]] = []
     for case in cases:
-        precision, recall = _lenient(
+        precision, recall = _tool_metrics_lenient(
             case.get("expected_tools", []), case.get("predicted_tools", [])
         )
         precisions.append(precision)

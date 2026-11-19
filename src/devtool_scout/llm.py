@@ -175,7 +175,11 @@ def create_llm(
         return OfflineChatModel()
 
     model = (model or settings.gemini_model).removeprefix("models/")
-    kwargs: dict[str, Any] = {"temperature": settings.llm_temperature}
+    kwargs: dict[str, Any] = {
+        "temperature": settings.llm_temperature,
+        "timeout": settings.llm_timeout_seconds,
+        "max_retries": settings.llm_max_retries,
+    }
     if settings.llm_provider == "google_genai" and settings.google_key:
         kwargs["google_api_key"] = settings.google_key
     llm = init_chat_model(model=model, model_provider=settings.llm_provider, **kwargs)

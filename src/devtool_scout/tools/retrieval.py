@@ -137,8 +137,11 @@ class RetrievalService:
         cache_key = f"retrieval:search:{key_hash}"
         cached = self.cache.get(cache_key)
         if cached is not None:
-            self.stats.incr("cache_hits")
-            return SearchResponse.model_validate(cached)
+            try:
+                self.stats.incr("cache_hits")
+                return SearchResponse.model_validate(cached)
+            except Exception:  # corrupt/stale cache entry: treat as a miss
+                self.cache.cache.delete(cache_key)
         self.stats.incr("cache_misses")
 
         last_error: str | None = None
@@ -160,7 +163,7 @@ class RetrievalService:
         )
         if response.error is None:
             self.stats.incr("empty_results")
-            self.cache.set(cache_key, response.model_dump(mode="json"))
+            self.cache.set(cache_key, response.model_dump(mode="json"), ttl_seconds=300)
         return response
 
     def scrape(self, url: str) -> ScrapedPage:
@@ -169,8 +172,11 @@ class RetrievalService:
         cache_key = f"retrieval:scrape:{url_hash(normalized)}"
         cached = self.cache.get(cache_key)
         if cached is not None:
-            self.stats.incr("cache_hits")
-            return ScrapedPage.model_validate(cached)
+            try:
+                self.stats.incr("cache_hits")
+                return ScrapedPage.model_validate(cached)
+            except Exception:  # corrupt/stale cache entry: treat as a miss
+                self.cache.cache.delete(cache_key)
         self.stats.incr("cache_misses")
 
         last_error: str | None = None
@@ -180,7 +186,8 @@ class RetrievalService:
             if page.markdown:
                 if index > 0:
                     self.stats.incr("provider_fallbacks")
-                self.cache.set(cache_key, page.model_dump(mode="json"))
+                if len(page.markdown.strip()) >= 200:
+                    self.cache.set(cache_key, page.model_dump(mode="json"))
                 return page
             if page.error:
                 self.stats.incr("provider_failures")

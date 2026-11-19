@@ -31,9 +31,9 @@ class CaseMetrics(BaseModel):
     tool_precision_lenient: float | None = None
     tool_recall_lenient: float | None = None
     field_accuracy: float | None
-    constraint_fit: float
-    citation_coverage: float
-    citation_valid_rate: float
+    constraint_fit: float | None
+    citation_coverage: float | None
+    citation_valid_rate: float | None
     recommendation_valid: bool | None = None
 
 
@@ -78,9 +78,9 @@ class EvalSummary(BaseModel):
     tool_recall_lenient: float | None = None
     valid_recommendation_rate: float | None = None
     field_accuracy: float | None
-    constraint_fit: float
-    citation_coverage: float
-    citation_valid_rate: float
+    constraint_fit: float | None
+    citation_coverage: float | None
+    citation_valid_rate: float | None
     citation_faithfulness: float | None = None
     recommendation_quality: float | None = None
     success_rate: float = 0.0
@@ -108,6 +108,9 @@ class EvalManifest(BaseModel):
     judge_mode: str
     judge_model: str | None = None
     retrieval_provider: str
+    max_research_attempts: int | None = None
+    min_evidence_score: float | None = None
+    llm_requests_per_minute: float | None = None
     python_version: str
     command: str | None = None
 

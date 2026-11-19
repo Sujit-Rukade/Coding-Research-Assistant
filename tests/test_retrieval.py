@@ -90,14 +90,14 @@ def test_retrieval_search_preserves_provider_error(tmp_path: Any) -> None:
 
 
 def test_retrieval_scrape_caches_by_normalized_url(tmp_path: Any) -> None:
-    scraper = FakeScraper(markdown="# Cached page")
+    scraper = FakeScraper(markdown="# Cached page" + " body" * 60)
     service = _service(tmp_path, FakeSearch(SearchResponse(provider="fake")), scraper)
 
     first = service.scrape("https://EXAMPLE.com/page#section")
     second = service.scrape("https://example.com/page")
 
-    assert first.markdown == "# Cached page"
-    assert second.markdown == "# Cached page"
+    assert first.markdown.startswith("# Cached page")
+    assert second.markdown == first.markdown
     assert scraper.calls == 1
 
 

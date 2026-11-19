@@ -74,11 +74,11 @@ class LLMJudge:
     ) -> JudgeScores:
         payload = {
             "query": case.query,
-            "expected_tools": case.tools_for(offline),
             "recommended_tool": report.recommended_tool,
             "summary": report.summary,
-            "sections": [section.model_dump(mode="json") for section in report.sections],
+            # Citations first so truncation preserves what is being scored.
             "citations": [citation.model_dump(mode="json") for citation in report.citations],
+            "sections": [section.model_dump(mode="json") for section in report.sections],
         }
         messages: list[BaseMessage] = [
             SystemMessage(
@@ -93,7 +93,7 @@ class LLMJudge:
             HumanMessage(
                 content=truncate_text(
                     "Evaluate this report JSON:\n" + json.dumps(payload, ensure_ascii=False),
-                    4_000,
+                    8_000,
                 )
             ),
         ]

@@ -3,7 +3,7 @@ import structlog
 import trafilatura
 from tenacity import retry, stop_after_attempt, wait_exponential_jitter
 
-from ..utils import normalize_url, truncate_text
+from ..utils import is_safe_fetch_url, normalize_url, truncate_text
 from .retrieval_types import ScrapedPage
 
 logger = structlog.get_logger(__name__)
@@ -26,14 +26,21 @@ class TrafilaturaScraper:
         reraise=True,
     )
     def _request(self, url: str) -> str:
+        if not is_safe_fetch_url(url):
+            raise ValueError(f"refused unsafe fetch target: {url}")
         response = httpx.get(
             url,
             timeout=self.timeout_seconds,
             headers=self.headers,
             follow_redirects=True,
         )
+        if not is_safe_fetch_url(str(response.url)):
+            raise ValueError(f"redirect landed on unsafe host: {response.url}")
         response.raise_for_status()
-        return response.text
+        content = response.content
+        if len(content) > 4_000_000:
+            raise ValueError("response body exceeds 4MB cap")
+        return content.decode(response.encoding or "utf-8", errors="replace")
 
     def scrape(self, url: str) -> ScrapedPage:
         normalized_url = normalize_url(url)

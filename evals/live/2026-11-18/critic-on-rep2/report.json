@@ -1,0 +1,794 @@
+{
+  "generated_at": "2026-11-19T00:03:25.618092+00:00",
+  "subset": "full",
+  "model": "gemini-3.1-flash-lite",
+  "model_provider": "google_genai",
+  "offline": false,
+  "manifest": {
+    "generated_at": "2026-11-19T00:03:25.618092+00:00",
+    "git_commit": "90d990546855756554e5ab7b6f9f9bda901435e6",
+    "dataset_path": "evals\\dataset\\golden.json",
+    "dataset_sha256": "80a9e83efc39adcbbccf09ce82d3d64fee68811cdc510bb1eb68ad6af18b13c4",
+    "subset": "full",
+    "offline": false,
+    "model": "gemini-3.1-flash-lite",
+    "model_provider": "google_genai",
+    "judge_mode": "model",
+    "judge_model": "gemini-3.5-flash-lite",
+    "retrieval_provider": "auto",
+    "python_version": "3.13.16",
+    "command": "F:\\AI-Research\\advanced-agent\\.venv\\Scripts\\devtool-scout evals run --subset full --judge model --judge-model gemini-3.5-flash-lite --output-dir evals/live/2026-11-18/critic-on-rep2"
+  },
+  "summary": {
+    "cases": 16,
+    "tool_precision": 0.4375,
+    "tool_recall": 0.5260416666666666,
+    "tool_precision_lenient": 0.6072916666666667,
+    "tool_recall_lenient": 0.71875,
+    "valid_recommendation_rate": 1.0,
+    "field_accuracy": 0.7,
+    "constraint_fit": 0.8125,
+    "citation_coverage": 1.0,
+    "citation_valid_rate": 1.0,
+    "citation_faithfulness": 0.946875,
+    "recommendation_quality": 4.125,
+    "success_rate": 1.0,
+    "mean_duration_ms": 73846.625,
+    "p50_duration_ms": 71695.0,
+    "p95_duration_ms": 94037.0,
+    "total_llm_calls": 198,
+    "total_retrieval_calls": 166,
+    "total_cache_hits": 22,
+    "total_provider_fallbacks": 5,
+    "total_critic_iterations": 22
+  },
+  "cases": [
+    {
+      "case_id": "smoke-backend-frameworks",
+      "query": "best Python backend framework for APIs",
+      "expected_tools": [
+        "FastAPI",
+        "Django",
+        "Flask"
+      ],
+      "predicted_tools": [
+        "FastAPI",
+        "Django REST Framework",
+        "Flask",
+        "Litestar"
+      ],
+      "recommended_tool": "FastAPI",
+      "metrics": {
+        "tool_precision": 0.5,
+        "tool_recall": 0.6666666666666666,
+        "tool_precision_lenient": 0.75,
+        "tool_recall_lenient": 1.0,
+        "field_accuracy": 0.6,
+        "constraint_fit": 1.0,
+        "citation_coverage": 1.0,
+        "citation_valid_rate": 1.0,
+        "recommendation_valid": true
+      },
+      "judge": {
+        "citation_faithfulness": 1.0,
+        "recommendation_quality": 4.8,
+        "rationale": "The report is well-structured, addresses the query accurately, covers the expected tools plus relevant alternatives like Litestar, and supports all key claims with direct and faithful citations from the provided citation objects. Recommendation quality is high due to accurate comparative analysis, proper risk discussion, and clear tool selection."
+      },
+      "run": {
+        "success": true,
+        "duration_ms": 62773,
+        "llm_calls": 10,
+        "retrieval_calls": 8,
+        "github_calls": 2,
+        "critic_iterations": 1,
+        "cache_hits": 0,
+        "cache_misses": 8,
+        "provider_failures": 0,
+        "provider_fallbacks": 0
+      },
+      "errors": []
+    },
+    {
+      "case_id": "smoke-vector-db-rag",
+      "query": "best vector database for a Python RAG application",
+      "expected_tools": [
+        "Qdrant",
+        "Weaviate",
+        "Pinecone",
+        "pgvector"
+      ],
+      "predicted_tools": [
+        "Pinecone",
+        "Milvus",
+        "Weaviate",
+        "ChromaDB",
+        "Qdrant"
+      ],
+      "recommended_tool": "ChromaDB",
+      "metrics": {
+        "tool_precision": 0.6,
+        "tool_recall": 0.75,
+        "tool_precision_lenient": 0.6,
+        "tool_recall_lenient": 0.75,
+        "field_accuracy": 1.0,
+        "constraint_fit": 1.0,
+        "citation_coverage": 1.0,
+        "citation_valid_rate": 1.0,
+        "recommendation_valid": true
+      },
+      "judge": {
+        "citation_faithfulness": 1.0,
+        "recommendation_quality": 4.2,
+        "rationale": "All evaluated claims are directly supported by their corresponding citations. For instance, chromadb-C1 matches the quote about open-source vector database for RAG, chromadb-C2 is supported by the quote listing Python among its languages, and milvus-C3 is supported by the Python SDK import example. The recommendation and structure are coherent and address the user query."
+      },
+      "run": {
+        "success": true,
+        "duration_ms": 70652,
+        "llm_calls": 12,
+        "retrieval_calls": 10,
+        "github_calls": 2,
+        "critic_iterations": 1,
+        "cache_hits": 0,
+        "cache_misses": 10,
+        "provider_failures": 0,
+        "provider_fallbacks": 0
+      },
+      "errors": []
+    },
+    {
+      "case_id": "smoke-auth-provider",
+      "query": "authentication provider for a small SaaS application",
+      "expected_tools": [
+        "Clerk",
+        "Auth0",
+        "Supabase Auth",
+        "Firebase Auth"
+      ],
+      "predicted_tools": [
+        "Auth0",
+        "Clerk",
+        "Supabase Auth",
+        "Firebase Authentication",
+        "NextAuth.js"
+      ],
+      "recommended_tool": "NextAuth.js",
+      "metrics": {
+        "tool_precision": 0.6,
+        "tool_recall": 0.75,
+        "tool_precision_lenient": 0.8,
+        "tool_recall_lenient": 1.0,
+        "field_accuracy": null,
+        "constraint_fit": 1.0,
+        "citation_coverage": 1.0,
+        "citation_valid_rate": 1.0,
+        "recommendation_valid": true
+      },
+      "judge": {
+        "citation_faithfulness": 1.0,
+        "recommendation_quality": 1.0,
+        "rationale": "All claims in the citations are directly and accurately supported by their respective quotes. However, the report itself has an empty `sections` array and provides no body text or discussion, despite recommending NextAuth.js. This severely impacts recommendation quality in terms of actionability and completeness."
+      },
+      "run": {
+        "success": true,
+        "duration_ms": 75210,
+        "llm_calls": 12,
+        "retrieval_calls": 10,
+        "github_calls": 1,
+        "critic_iterations": 1,
+        "cache_hits": 0,
+        "cache_misses": 10,
+        "provider_failures": 0,
+        "provider_fallbacks": 0
+      },
+      "errors": []
+    },
+    {
+      "case_id": "smoke-observability",
+      "query": "observability tool for a small backend service",
+      "expected_tools": [
+        "Sentry",
+        "Grafana",
+        "Datadog",
+        "Better Stack"
+      ],
+      "predicted_tools": [
+        "Datadog",
+        "Honeycomb",
+        "Sentry",
+        "Grafana Cloud",
+        "New Relic"
+      ],
+      "recommended_tool": "Grafana Cloud",
+      "metrics": {
+        "tool_precision": 0.4,
+        "tool_recall": 0.5,
+        "tool_precision_lenient": 0.6,
+        "tool_recall_lenient": 0.75,
+        "field_accuracy": null,
+        "constraint_fit": 1.0,
+        "citation_coverage": 1.0,
+        "citation_valid_rate": 1.0,
+        "recommendation_valid": true
+      },
+      "judge": {
+        "citation_faithfulness": 1.0,
+        "recommendation_quality": 4.5,
+        "rationale": "All checked citations (grafana-cloud-C1, grafana-cloud-C2, honeycomb-C1, sentry-C1) match their corresponding quotes accurately. The recommendation of Grafana Cloud fits well for a small backend service due to the free tier and pay-as-you-go model. The structure and content are coherent and well-supported."
+      },
+      "run": {
+        "success": true,
+        "duration_ms": 70013,
+        "llm_calls": 12,
+        "retrieval_calls": 10,
+        "github_calls": 0,
+        "critic_iterations": 1,
+        "cache_hits": 0,
+        "cache_misses": 10,
+        "provider_failures": 0,
+        "provider_fallbacks": 0
+      },
+      "errors": []
+    },
+    {
+      "case_id": "smoke-ci-tools",
+      "query": "CI tool for a small Python project",
+      "expected_tools": [
+        "GitHub Actions",
+        "CircleCI",
+        "Buildkite",
+        "GitLab CI"
+      ],
+      "predicted_tools": [
+        "GitHub Actions",
+        "GitLab CI/CD",
+        "CircleCI",
+        "Drone CI"
+      ],
+      "recommended_tool": "GitHub Actions",
+      "metrics": {
+        "tool_precision": 0.5,
+        "tool_recall": 0.5,
+        "tool_precision_lenient": 0.75,
+        "tool_recall_lenient": 0.75,
+        "field_accuracy": null,
+        "constraint_fit": 1.0,
+        "citation_coverage": 1.0,
+        "citation_valid_rate": 1.0,
+        "recommendation_valid": true
+      },
+      "judge": {
+        "citation_faithfulness": 1.0,
+        "recommendation_quality": 5.0,
+        "rationale": "All claims mapped to citations are directly and accurately supported by their respective quotes. The recommended tool (GitHub Actions) fits the user's requirements (small Python project), and the other recommended tools are relevant. The structure is clean and actionable."
+      },
+      "run": {
+        "success": true,
+        "duration_ms": 58522,
+        "llm_calls": 10,
+        "retrieval_calls": 8,
+        "github_calls": 0,
+        "critic_iterations": 1,
+        "cache_hits": 0,
+        "cache_misses": 8,
+        "provider_failures": 1,
+        "provider_fallbacks": 1
+      },
+      "errors": []
+    },
+    {
+      "case_id": "python-orm",
+      "query": "best ORM for a production Python application",
+      "expected_tools": [
+        "SQLAlchemy",
+        "Django ORM",
+        "Prisma",
+        "Tortoise ORM"
+      ],
+      "predicted_tools": [
+        "SQLAlchemy",
+        "Django ORM",
+        "Tortoise ORM",
+        "SQLModel",
+        "Pony ORM",
+        "SQLAlchemy / SQLModel"
+      ],
+      "recommended_tool": "SQLAlchemy / SQLModel",
+      "metrics": {
+        "tool_precision": 0.5,
+        "tool_recall": 0.75,
+        "tool_precision_lenient": 0.6666666666666666,
+        "tool_recall_lenient": 0.75,
+        "field_accuracy": 1.0,
+        "constraint_fit": 1.0,
+        "citation_coverage": 1.0,
+        "citation_valid_rate": 1.0,
+        "recommendation_valid": true
+      },
+      "judge": {
+        "citation_faithfulness": 1.0,
+        "recommendation_quality": 5.0,
+        "rationale": "Every citation claim is fully supported by the exact corresponding quote provided in the citations array. The recommendation is practical, well-structured, directly addresses the prompt's requirements, and correctly weighs the requested tools."
+      },
+      "run": {
+        "success": true,
+        "duration_ms": 72708,
+        "llm_calls": 12,
+        "retrieval_calls": 10,
+        "github_calls": 2,
+        "critic_iterations": 1,
+        "cache_hits": 0,
+        "cache_misses": 10,
+        "provider_failures": 0,
+        "provider_fallbacks": 0
+      },
+      "errors": []
+    },
+    {
+      "case_id": "api-gateway",
+      "query": "API gateway for a small microservices deployment",
+      "expected_tools": [
+        "Kong",
+        "Tyk",
+        "NGINX",
+        "AWS API Gateway"
+      ],
+      "predicted_tools": [
+        "Kong Gateway (OSS/Enterprise)",
+        "Traefik Proxy",
+        "AWS API Gateway",
+        "NGINX Ingress Controller",
+        "KrakenD"
+      ],
+      "recommended_tool": "Traefik Proxy",
+      "metrics": {
+        "tool_precision": 0.2,
+        "tool_recall": 0.25,
+        "tool_precision_lenient": 0.6,
+        "tool_recall_lenient": 0.75,
+        "field_accuracy": null,
+        "constraint_fit": 0.0,
+        "citation_coverage": 1.0,
+        "citation_valid_rate": 1.0,
+        "recommendation_valid": true
+      },
+      "judge": {
+        "citation_faithfulness": 0.75,
+        "recommendation_quality": 4.5,
+        "rationale": "The citation faithfulness is generally good where quotes are present. For instance, traefik-proxy-C3 supports the claim about incremental feature adoption, and krakend-C4 supports the GitOps aspect (though the quote specifically matches the GitOps claim from the evidence section better than the full multi-protocol claim, it's acceptable). However, several citation IDs are placed in the text sections (e.g., [traefik-proxy-C2], [traefik-proxy-C3]) while the `citation_ids` array for those sections is empty, and only a few citations are provided globally in the JSON `citations` list. \n\nRegarding recommendation quality: Traefik is an excellent, standard choice for small microservices deployments, particularly due to its automatic container discovery. The comparison covers expected tools well, though Tyk from the expected tools list was omitted in favor of others, which is fine given the open-ended nature of the query. The analysis is concise, practical, and well-structured."
+      },
+      "run": {
+        "success": true,
+        "duration_ms": 71400,
+        "llm_calls": 12,
+        "retrieval_calls": 10,
+        "github_calls": 1,
+        "critic_iterations": 1,
+        "cache_hits": 0,
+        "cache_misses": 10,
+        "provider_failures": 2,
+        "provider_fallbacks": 2
+      },
+      "errors": []
+    },
+    {
+      "case_id": "testing-framework",
+      "query": "testing framework for a Python and JavaScript monorepo",
+      "expected_tools": [
+        "pytest",
+        "Jest",
+        "Playwright",
+        "Vitest"
+      ],
+      "predicted_tools": [
+        "Nx",
+        "Turborepo",
+        "Bazel",
+        "Lerna",
+        "Pytest"
+      ],
+      "recommended_tool": "Bazel",
+      "metrics": {
+        "tool_precision": 0.2,
+        "tool_recall": 0.25,
+        "tool_precision_lenient": 0.2,
+        "tool_recall_lenient": 0.25,
+        "field_accuracy": 1.0,
+        "constraint_fit": 1.0,
+        "citation_coverage": 1.0,
+        "citation_valid_rate": 1.0,
+        "recommendation_valid": true
+      },
+      "judge": {
+        "citation_faithfulness": 1.0,
+        "recommendation_quality": 4.5,
+        "rationale": "The report correctly utilizes the provided citations. The claims about Bazel being a multi-language build and test tool supporting both Python and JavaScript are fully supported by the quotes in bazel-C1, bazel-C2, and bazel-C3. The recommendation appropriately addresses the polyglot monorepo query constraint."
+      },
+      "run": {
+        "success": true,
+        "duration_ms": 80926,
+        "llm_calls": 14,
+        "retrieval_calls": 12,
+        "github_calls": 3,
+        "critic_iterations": 2,
+        "cache_hits": 2,
+        "cache_misses": 10,
+        "provider_failures": 0,
+        "provider_fallbacks": 0
+      },
+      "errors": []
+    },
+    {
+      "case_id": "message-queue",
+      "query": "message queue for background jobs in a Python service",
+      "expected_tools": [
+        "RabbitMQ",
+        "Kafka",
+        "Redis Streams",
+        "Celery"
+      ],
+      "predicted_tools": [
+        "Celery",
+        "RQ (Redis Queue)",
+        "Huey",
+        "Temporal",
+        "RabbitMQ"
+      ],
+      "recommended_tool": "RQ (Redis Queue)",
+      "metrics": {
+        "tool_precision": 0.4,
+        "tool_recall": 0.5,
+        "tool_precision_lenient": 0.4,
+        "tool_recall_lenient": 0.5,
+        "field_accuracy": null,
+        "constraint_fit": 1.0,
+        "citation_coverage": 1.0,
+        "citation_valid_rate": 1.0,
+        "recommendation_valid": true
+      },
+      "judge": {
+        "citation_faithfulness": 1.0,
+        "recommendation_quality": 4.5,
+        "rationale": "The citations provided match the quotes exactly, and the claims derived from those quotes are accurate and faithful. The recommendation of RQ fits well for a lightweight Python background job queue, and alternative tools like Celery and RabbitMQ are appropriately mentioned."
+      },
+      "run": {
+        "success": true,
+        "duration_ms": 84529,
+        "llm_calls": 14,
+        "retrieval_calls": 12,
+        "github_calls": 1,
+        "critic_iterations": 2,
+        "cache_hits": 2,
+        "cache_misses": 10,
+        "provider_failures": 1,
+        "provider_fallbacks": 1
+      },
+      "errors": []
+    },
+    {
+      "case_id": "deployment-platform",
+      "query": "deployment platform for a small full-stack startup app",
+      "expected_tools": [
+        "Vercel",
+        "Railway",
+        "Fly.io",
+        "Render"
+      ],
+      "predicted_tools": [
+        "Vercel",
+        "Render",
+        "Railway",
+        "Fly.io",
+        "AWS App Runner"
+      ],
+      "recommended_tool": "Railway",
+      "metrics": {
+        "tool_precision": 0.8,
+        "tool_recall": 1.0,
+        "tool_precision_lenient": 0.8,
+        "tool_recall_lenient": 1.0,
+        "field_accuracy": null,
+        "constraint_fit": 1.0,
+        "citation_coverage": 1.0,
+        "citation_valid_rate": 1.0,
+        "recommendation_valid": true
+      },
+      "judge": {
+        "citation_faithfulness": 1.0,
+        "recommendation_quality": 4.5,
+        "rationale": ""
+      },
+      "run": {
+        "success": true,
+        "duration_ms": 82286,
+        "llm_calls": 14,
+        "retrieval_calls": 12,
+        "github_calls": 0,
+        "critic_iterations": 2,
+        "cache_hits": 2,
+        "cache_misses": 10,
+        "provider_failures": 0,
+        "provider_fallbacks": 0
+      },
+      "errors": []
+    },
+    {
+      "case_id": "frontend-framework",
+      "query": "frontend framework for a dashboard-heavy SaaS product",
+      "expected_tools": [
+        "React",
+        "Vue",
+        "Svelte",
+        "Angular"
+      ],
+      "predicted_tools": [
+        "React (with TanStack Query/Table)",
+        "Vue.js (with PrimeVue/Vuetify)",
+        "Next.js (App Router)",
+        "Refine.dev",
+        "SvelteKit"
+      ],
+      "recommended_tool": "Refine.dev",
+      "metrics": {
+        "tool_precision": 0.0,
+        "tool_recall": 0.0,
+        "tool_precision_lenient": 0.6,
+        "tool_recall_lenient": 0.75,
+        "field_accuracy": 0.0,
+        "constraint_fit": 0.0,
+        "citation_coverage": 1.0,
+        "citation_valid_rate": 1.0,
+        "recommendation_valid": true
+      },
+      "judge": {
+        "citation_faithfulness": 1.0,
+        "recommendation_quality": 4.5,
+        "rationale": "The report is well-structured, directly addresses the prompt, and makes correct recommendations for a dashboard-heavy SaaS product (Refine.dev and TanStack Table). The citations provided support the claims accurately according to the provided citation quotes. The recommendations fit the constraints and are actionable."
+      },
+      "run": {
+        "success": true,
+        "duration_ms": 71695,
+        "llm_calls": 12,
+        "retrieval_calls": 10,
+        "github_calls": 1,
+        "critic_iterations": 1,
+        "cache_hits": 0,
+        "cache_misses": 10,
+        "provider_failures": 0,
+        "provider_fallbacks": 0
+      },
+      "errors": []
+    },
+    {
+      "case_id": "python-package-manager",
+      "query": "Python package manager for a fast modern project",
+      "expected_tools": [
+        "uv",
+        "Poetry",
+        "pip",
+        "PDM"
+      ],
+      "predicted_tools": [
+        "uv",
+        "Poetry",
+        "Pdm",
+        "Hatch"
+      ],
+      "recommended_tool": "uv",
+      "metrics": {
+        "tool_precision": 0.75,
+        "tool_recall": 0.75,
+        "tool_precision_lenient": 0.75,
+        "tool_recall_lenient": 0.75,
+        "field_accuracy": 1.0,
+        "constraint_fit": 1.0,
+        "citation_coverage": 1.0,
+        "citation_valid_rate": 1.0,
+        "recommendation_valid": true
+      },
+      "judge": {
+        "citation_faithfulness": 1.0,
+        "recommendation_quality": 1.0,
+        "rationale": "The citation faithfulness is perfect: all claims match their supporting quotes closely. However, the recommendation quality is significantly penalized in the 'Comparison' section because the report claims that Poetry, PDM, and Hatch were identified as 'unrelated entities (e.g., fragrance brands or engineering firms) in the provided evidence,' which is factually incorrect for software engineering tools like Poetry and PDM. While uv is indeed the best recommendation, hallucinating that other major Python package managers are fragrance brands due to bad evidence retrieval or a bug severely undermines recommendation quality and correctness."
+      },
+      "run": {
+        "success": true,
+        "duration_ms": 86108,
+        "llm_calls": 14,
+        "retrieval_calls": 12,
+        "github_calls": 1,
+        "critic_iterations": 2,
+        "cache_hits": 4,
+        "cache_misses": 8,
+        "provider_failures": 1,
+        "provider_fallbacks": 1
+      },
+      "errors": []
+    },
+    {
+      "case_id": "relational-database",
+      "query": "relational database for a new SaaS backend",
+      "expected_tools": [
+        "PostgreSQL",
+        "MySQL",
+        "SQLite",
+        "CockroachDB"
+      ],
+      "predicted_tools": [
+        "PostgreSQL (managed via AWS RDS or Google Cloud SQL)",
+        "Supabase",
+        "PlanetScale",
+        "Neon"
+      ],
+      "recommended_tool": "PostgreSQL (managed via AWS RDS or Google Cloud SQL)",
+      "metrics": {
+        "tool_precision": 0.0,
+        "tool_recall": 0.0,
+        "tool_precision_lenient": 0.25,
+        "tool_recall_lenient": 0.25,
+        "field_accuracy": 0.0,
+        "constraint_fit": 0.0,
+        "citation_coverage": 1.0,
+        "citation_valid_rate": 1.0,
+        "recommendation_valid": true
+      },
+      "judge": {
+        "citation_faithfulness": 1.0,
+        "recommendation_quality": 4.5,
+        "rationale": "The citation faithfulness is 1.0 because all evaluated claims directly and accurately match the provided quotes. The recommendation quality is high (4.5) because PostgreSQL managed via AWS RDS or Google Cloud SQL is the industry standard and most robust choice for a new SaaS backend, and the report correctly identifies and compares strong alternatives like Supabase, Neon, and PlanetScale based on the query constraints."
+      },
+      "run": {
+        "success": true,
+        "duration_ms": 57686,
+        "llm_calls": 10,
+        "retrieval_calls": 8,
+        "github_calls": 0,
+        "critic_iterations": 1,
+        "cache_hits": 0,
+        "cache_misses": 8,
+        "provider_failures": 0,
+        "provider_fallbacks": 0
+      },
+      "errors": []
+    },
+    {
+      "case_id": "llm-framework",
+      "query": "framework for building a production RAG application",
+      "expected_tools": [
+        "LangChain",
+        "LlamaIndex",
+        "Haystack",
+        "DSPy"
+      ],
+      "predicted_tools": [
+        "LangChain",
+        "LlamaIndex",
+        "Haystack",
+        "Pinecone",
+        "Weaviate"
+      ],
+      "recommended_tool": "LlamaIndex",
+      "metrics": {
+        "tool_precision": 0.6,
+        "tool_recall": 0.75,
+        "tool_precision_lenient": 0.6,
+        "tool_recall_lenient": 0.75,
+        "field_accuracy": null,
+        "constraint_fit": 1.0,
+        "citation_coverage": 1.0,
+        "citation_valid_rate": 1.0,
+        "recommendation_valid": true
+      },
+      "judge": {
+        "citation_faithfulness": 1.0,
+        "recommendation_quality": 4.5,
+        "rationale": "All citations directly and accurately support their corresponding claims based on the provided quotes. The recommendation of LlamaIndex fits well with the expected tools and query, and the content is well-structured and actionable."
+      },
+      "run": {
+        "success": true,
+        "duration_ms": 94037,
+        "llm_calls": 16,
+        "retrieval_calls": 14,
+        "github_calls": 0,
+        "critic_iterations": 2,
+        "cache_hits": 8,
+        "cache_misses": 6,
+        "provider_failures": 0,
+        "provider_fallbacks": 0
+      },
+      "errors": []
+    },
+    {
+      "case_id": "logging-stack",
+      "query": "logging stack for a containerized backend service",
+      "expected_tools": [
+        "Grafana Loki",
+        "ELK Stack",
+        "Datadog",
+        "Better Stack"
+      ],
+      "predicted_tools": [
+        "ELK Stack (Elasticsearch, Logstash, Kibana)",
+        "Grafana Loki",
+        "Datadog Log Management",
+        "Splunk Observability Cloud",
+        "Fluentd/Fluent Bit"
+      ],
+      "recommended_tool": "Grafana Loki",
+      "metrics": {
+        "tool_precision": 0.2,
+        "tool_recall": 0.25,
+        "tool_precision_lenient": 0.6,
+        "tool_recall_lenient": 0.75,
+        "field_accuracy": null,
+        "constraint_fit": 1.0,
+        "citation_coverage": 1.0,
+        "citation_valid_rate": 1.0,
+        "recommendation_valid": true
+      },
+      "judge": {
+        "citation_faithfulness": 1.0,
+        "recommendation_quality": 4.5,
+        "rationale": "The report accurately reflects the provided citation claims and quotes. The citations provided match the quotes exactly, and the content uses the sources appropriately. The recommendation for Grafana Loki for containerized services is well-justified, and the comparison includes all expected tools or relevant alternatives. The scores reflect strong adherence to constraints and correct usage of evidence."
+      },
+      "run": {
+        "success": true,
+        "duration_ms": 85725,
+        "llm_calls": 14,
+        "retrieval_calls": 12,
+        "github_calls": 0,
+        "critic_iterations": 2,
+        "cache_hits": 2,
+        "cache_misses": 10,
+        "provider_failures": 0,
+        "provider_fallbacks": 0
+      },
+      "errors": []
+    },
+    {
+      "case_id": "mobile-backend",
+      "query": "backend-as-a-service for a small mobile app",
+      "expected_tools": [
+        "Firebase",
+        "Supabase",
+        "Appwrite",
+        "Convex"
+      ],
+      "predicted_tools": [
+        "Firebase",
+        "Supabase",
+        "Appwrite",
+        "PocketBase"
+      ],
+      "recommended_tool": "Supabase",
+      "metrics": {
+        "tool_precision": 0.75,
+        "tool_recall": 0.75,
+        "tool_precision_lenient": 0.75,
+        "tool_recall_lenient": 0.75,
+        "field_accuracy": 1.0,
+        "constraint_fit": 1.0,
+        "citation_coverage": 1.0,
+        "citation_valid_rate": 1.0,
+        "recommendation_valid": true
+      },
+      "judge": {
+        "citation_faithfulness": 0.4,
+        "recommendation_quality": 4.5,
+        "rationale": "- Citation `firebase-C2` has a quote about \"Gemini 4 Hydrogen client-side to build Android, iOS, Flutter, Unity, and web apps via Firebase AI Logic,\" which supports mobile support, but the claim in the report talks about general integration. Let's look closer at the citations:\n- `supabase-C3`: Quote is \"Next.js Starter... Flutter User Management... Expo React Native Starter\", claim is \"Supabase supports development with Next.js, Flutter, and React Native.\" (Faithful)\n- `supabase-C2`: Quote is \"We introspect your database and provide instant APIs.\" Claim is \"Supabase provides instant APIs based on database introspection.\" (Faithful)\n- `pocketbase-C1`: Quote is \"PocketBase is an open source backend consisting of embedded database...\", claim adds \"single executable\" and \"file storage system\" not explicitly verified by this exact quote text, though mostly accurate.\n- `appwrite-C1`: Quote is \"Send email, SMS, and push notifications through a unified messaging service.\" Claim is \"Appwrite provides a unified messaging service for sending email, SMS, and push notifications.\" (Faithful)\n- Overall, most citations are fairly faithful, but the citation IDs are completely missing in the `citation_ids` arrays of each section (all are `[]`), and some source URLs are \"N/A\". \n- Recommendation quality: Good tool selection and practical analysis for a small mobile app."
+      },
+      "run": {
+        "success": true,
+        "duration_ms": 57276,
+        "llm_calls": 10,
+        "retrieval_calls": 8,
+        "github_calls": 0,
+        "critic_iterations": 1,
+        "cache_hits": 2,
+        "cache_misses": 6,
+        "provider_failures": 0,
+        "provider_fallbacks": 0
+      },
+      "errors": []
+    }
+  ]
+}

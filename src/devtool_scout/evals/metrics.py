@@ -124,18 +124,20 @@ def _constraint_fit(
     return passed / checks
 
 
-def _citation_metrics(report: ResearchReport) -> tuple[float, float]:
+def _citation_metrics(report: ResearchReport) -> tuple[float | None, float | None]:
     citation_ids = {citation.id for citation in report.citations}
     referenced_ids = {
         citation_id for section in report.sections for citation_id in section.citation_ids
     }
     if not referenced_ids:
-        coverage = 1.0 if report.citations else 0.0
+        # Citations that exist but no section references = sections ungrounded.
+        # No citations at all = nothing to measure (None, excluded from mean).
+        coverage = 0.0 if report.citations else None
     else:
         coverage = len(referenced_ids & citation_ids) / len(referenced_ids)
 
     if not report.citations:
-        valid_rate = 0.0 if referenced_ids else 1.0
+        valid_rate = 0.0 if referenced_ids else None
     else:
         valid = sum(
             bool(citation.claim.strip() and citation.source_url.strip() and citation.quote.strip())
@@ -165,21 +167,28 @@ def evaluate_case(
     report: ResearchReport,
     *,
     offline: bool,
+    success: bool = True,
 ) -> CaseMetrics:
     expected_tools = case.tools_for(offline)
     expected_fields = case.fields_for(offline)
     predicted = predicted_tools_from_state(state)
     precision, recall = _tool_metrics(expected_tools, predicted)
     lenient_precision, lenient_recall = _tool_metrics_lenient(expected_tools, predicted)
-    coverage, valid_rate = _citation_metrics(report)
+    tool_results = state.get("tool_results") or []
+    coverage, valid_rate = _citation_metrics(report) if success else (None, None)
     return CaseMetrics(
         tool_precision=precision,
         tool_recall=recall,
         tool_precision_lenient=lenient_precision,
         tool_recall_lenient=lenient_recall,
-        field_accuracy=_field_accuracy(list(state.get("tool_results", []) or []), expected_fields),
-        constraint_fit=_constraint_fit(predicted, case.must_include, case.must_exclude),
+        field_accuracy=_field_accuracy(list(tool_results), expected_fields),
+        constraint_fit=(
+            _constraint_fit(predicted, case.must_include, case.must_exclude)
+            if success
+            else None
+        ),
         citation_coverage=coverage,
         citation_valid_rate=valid_rate,
-        recommendation_valid=recommendation_is_valid(report.recommended_tool),
+        recommendation_valid=recommendation_is_valid(report.recommended_tool)
+        and bool(tool_results),
     )

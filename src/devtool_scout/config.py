@@ -19,6 +19,8 @@ class Settings(BaseSettings):
     gemini_model: str = "gemini-3.8-flash"
     llm_provider: str = "google_genai"
     llm_temperature: float = 0.0
+    llm_timeout_seconds: float = 60.0
+    llm_max_retries: int = 2
     llm_requests_per_minute: float = 0.0
 
     devtool_scout_offline: bool = False

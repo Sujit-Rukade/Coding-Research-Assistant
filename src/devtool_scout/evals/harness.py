@@ -207,6 +207,7 @@ class EvalHarness:
             state,
             report,
             offline=self.settings.devtool_scout_offline,
+            success=success,
         )
         judge_scores = self.judge.score_case(
             case,
@@ -256,7 +257,6 @@ class EvalHarness:
                 [
                     1.0 if case.metrics.recommendation_valid else 0.0
                     for case in cases
-                    if case.run.success
                 ]
             ),
             field_accuracy=self._average([case.metrics.field_accuracy for case in cases]),
@@ -306,6 +306,9 @@ class EvalHarness:
             judge_mode=self.judge_mode,
             judge_model=self.effective_judge_model,
             retrieval_provider=self.settings.retrieval_provider,
+            max_research_attempts=self.settings.max_research_attempts,
+            min_evidence_score=self.settings.min_evidence_score,
+            llm_requests_per_minute=self.settings.llm_requests_per_minute,
             python_version=platform.python_version(),
             command=self.command,
         )
@@ -380,7 +383,7 @@ def render_markdown(report: EvalReport) -> str:
     ]
     for case in report.cases:
         lines.append(
-            "| {id} | {status} | {ms} | {expected} | {predicted} | {recommended} | {recall:.3f} | {precision:.3f} | {field} | {citation:.3f} | {errors} |".format(
+            "| {id} | {status} | {ms} | {expected} | {predicted} | {recommended} | {recall:.3f} | {precision:.3f} | {field} | {citation} | {errors} |".format(
                 id=case.case_id,
                 status="ok" if case.run.success else "fail",
                 ms=case.run.duration_ms,
@@ -390,7 +393,7 @@ def render_markdown(report: EvalReport) -> str:
                 recall=case.metrics.tool_recall,
                 precision=case.metrics.tool_precision,
                 field=_format_metric(case.metrics.field_accuracy),
-                citation=case.metrics.citation_valid_rate,
+                citation=_format_metric(case.metrics.citation_valid_rate),
                 errors="; ".join(case.errors) or "-",
             )
         )

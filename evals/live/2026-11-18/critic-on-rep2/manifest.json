@@ -1,0 +1,15 @@
+{
+  "generated_at": "2026-11-19T00:03:25.618092+00:00",
+  "git_commit": "90d990546855756554e5ab7b6f9f9bda901435e6",
+  "dataset_path": "evals\\dataset\\golden.json",
+  "dataset_sha256": "80a9e83efc39adcbbccf09ce82d3d64fee68811cdc510bb1eb68ad6af18b13c4",
+  "subset": "full",
+  "offline": false,
+  "model": "gemini-3.1-flash-lite",
+  "model_provider": "google_genai",
+  "judge_mode": "model",
+  "judge_model": "gemini-3.5-flash-lite",
+  "retrieval_provider": "auto",
+  "python_version": "3.13.16",
+  "command": "F:\\AI-Research\\advanced-agent\\.venv\\Scripts\\devtool-scout evals run --subset full --judge model --judge-model gemini-3.5-flash-lite --output-dir evals/live/2026-11-18/critic-on-rep2"
+}

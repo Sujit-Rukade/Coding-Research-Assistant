@@ -84,7 +84,13 @@ class AgentNodes:
     def _latest_results(results: list[ToolResearchResult]) -> list[ToolResearchResult]:
         latest: dict[str, ToolResearchResult] = {}
         for result in results:
-            latest[result.tool_name] = result
+            # Keep the best attempt per tool — a failed retry must not
+            # overwrite a better earlier result.
+            if (
+                result.tool_name not in latest
+                or result.evidence_score >= latest[result.tool_name].evidence_score
+            ):
+                latest[result.tool_name] = result
         return list(latest.values())
 
     @staticmethod
