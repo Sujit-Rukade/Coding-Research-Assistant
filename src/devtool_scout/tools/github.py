@@ -18,7 +18,7 @@ class GitHubService:
         self.timeout_seconds = timeout_seconds
 
     @staticmethod
-    def extract_repo_url(text: str) -> str | None:
+    def extract_repo_url(text: str, tool_name: str = "") -> str | None:
         match = re.search(
             r"https://github\.com/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)",
             text,
@@ -27,6 +27,15 @@ class GitHubService:
             return None
         owner, repo = match.groups()
         repo = repo.removesuffix(".git")
+        # Validate against the tool name: a footer/nav github link for an
+        # unrelated repo must not count as this tool's repository.
+        if tool_name:
+            tool_tokens = {
+                tok for tok in re.split(r"[^a-z0-9]+", tool_name.lower()) if len(tok) >= 4
+            }
+            repo_tokens = set(re.split(r"[^a-z0-9]+", f"{owner} {repo}".lower()))
+            if tool_tokens and tool_tokens.isdisjoint(repo_tokens):
+                return None
         return f"https://github.com/{owner}/{repo}"
 
     def get_repo_signals(

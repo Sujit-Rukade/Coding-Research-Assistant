@@ -4,6 +4,14 @@ from typing import Any
 from ..models import ResearchReport, ToolResearchResult
 from .models import CaseMetrics, GoldenCase
 
+_GENERIC_TOKENS = {
+    "orm", "ci", "cd", "auth", "api", "cli", "sdk", "db", "ui",
+    "rest", "graphql", "http", "web", "app", "dev", "ops", "stack",
+    "cloud", "io", "ai", "ml", "sql", "os", "vcs", "gateway", "runner",
+}
+
+_GENERIC_SUFFIXES = {"db", "sdk", "api", "ai", "io", "hq", "app", "x", "2", "3"}
+
 
 def normalize_tool_name(value: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", value.lower())
@@ -33,13 +41,23 @@ def tool_names_match(expected: str, predicted: str) -> bool:
     if expected_tokens and predicted_tokens and (
         expected_tokens <= predicted_tokens or predicted_tokens <= expected_tokens
     ):
-        return True
+        smaller = min(expected_tokens, predicted_tokens, key=len)
+        # A match made only of generic words ("API", "ORM", "CI") is not a
+        # tool match — different products share those words.
+        if smaller - _GENERIC_TOKENS:
+            return True
     shorter, longer = (
         (expected_norm, predicted_norm)
         if len(expected_norm) <= len(predicted_norm)
         else (predicted_norm, expected_norm)
     )
-    return len(shorter) >= 4 and longer.startswith(shorter)
+    # Prefix rule only credits generic product suffixes (chroma -> chromadb).
+    # "vite"->vitest, "java"->javascript, "angular"->angularjs must not match.
+    return (
+        len(shorter) >= 5
+        and longer.startswith(shorter)
+        and longer[len(shorter):] in _GENERIC_SUFFIXES
+    )
 
 
 def _tool_metrics(expected: list[str], predicted: list[str]) -> tuple[float, float]:
@@ -148,12 +166,17 @@ def _citation_metrics(report: ResearchReport) -> tuple[float | None, float | Non
 
 
 def predicted_tools_from_state(state: dict[str, Any]) -> list[str]:
-    results = state.get("tool_results", []) or []
+    results = [
+        result
+        for result in (state.get("tool_results") or [])
+        if result.error is None  # failed workers contribute no prediction
+    ]
     names = [result.tool_name for result in results]
     if names:
         report = state.get("report")
-        if isinstance(report, ResearchReport) and report.recommended_tool:
-            names.append(report.recommended_tool)
+        rec = report.recommended_tool if isinstance(report, ResearchReport) else ""
+        if recommendation_is_valid(rec) and " or " not in rec.lower():
+            names.append(rec)
         return list(dict.fromkeys(names))
     report = state.get("report")
     if isinstance(report, ResearchReport) and report.recommended_tool:

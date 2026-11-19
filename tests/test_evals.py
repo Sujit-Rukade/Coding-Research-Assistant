@@ -241,3 +241,36 @@ def test_eval_judge_model_none_for_non_model_judges() -> None:
     report = harness.run("smoke")
 
     assert report.manifest.judge_model is None
+
+
+def test_lenient_matching_rejects_false_positives() -> None:
+    from devtool_scout.evals.metrics import tool_names_match
+
+    # Same tool family — must still match
+    assert tool_names_match("Chroma", "ChromaDB")
+    assert tool_names_match("GitLab CI", "GitLab CI/CD")
+    assert tool_names_match("Traefik", "Traefik Proxy")
+    # Different products sharing substrings/generic tokens — must NOT match
+    assert not tool_names_match("Vite", "Vitest")
+    assert not tool_names_match("Java", "JavaScript")
+    assert not tool_names_match("Angular", "AngularJS")
+    assert not tool_names_match("AWS API Gateway", "Gateway API")
+    assert not tool_names_match("Django ORM", "ORM")
+
+
+def test_predicted_tools_skips_failed_workers() -> None:
+    from devtool_scout.evals.metrics import predicted_tools_from_state
+    from devtool_scout.models import ToolResearchResult, CompanyInfo, ResearchReport
+
+    ok = ToolResearchResult(tool_name="FastAPI", company=CompanyInfo.model_construct())
+    failed = ToolResearchResult(
+        tool_name="GhostTool", company=CompanyInfo.model_construct(), error="scrape failed"
+    )
+    report = ResearchReport(
+        query="q", recommended_tool="FastAPI or Flask", summary="s"
+    )
+    state = {"tool_results": [ok, failed], "report": report}
+    predicted = predicted_tools_from_state(state)
+    assert "FastAPI" in predicted
+    assert "GhostTool" not in predicted
+    assert "FastAPI or Flask" not in predicted  # multi-name junk excluded

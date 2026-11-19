@@ -1,10 +1,10 @@
 # DevTool Scout Evaluation Report
 
-- Generated at: `2026-11-19T00:16:31.201680+00:00`
+- Generated at: `2026-11-19T01:45:17.140468+00:00`
 - Subset: `smoke`
 - Model: `google_genai:gemini-3.8-flash`
 - Offline mode: `True`
-- Git commit: `90d990546855756554e5ab7b6f9f9bda901435e6`
+- Git commit: `f7e6623da1e9aa4a8578a94bffbf41004876b9e7`
 - Dataset SHA-256: `80a9e83efc39adcbbccf09ce82d3d64fee68811cdc510bb1eb68ad6af18b13c4`
 - Judge mode: `offline`
 - Retrieval provider: `auto`
@@ -26,9 +26,9 @@
 | Citation valid rate | 1.000 |
 | Citation faithfulness (judge) | 1.000 |
 | Recommendation quality (judge) | 4.000 |
-| Mean duration (ms) | 34.800 |
+| Mean duration (ms) | 37.000 |
 | p50 duration (ms) | 5.000 |
-| p95 duration (ms) | 155.000 |
+| p95 duration (ms) | 165.000 |
 | Total LLM calls | 30 |
 | Total retrieval calls | 20 |
 | Cache hits | 0 |
@@ -39,8 +39,8 @@
 
 | Case | Status | ms | Expected | Predicted | Recommended | Recall | Precision | Field acc. | Citations | Errors |
 |---|---|---:|---|---|---|---:|---:|---:|---:|---|
-| smoke-backend-frameworks | ok | 155 | ToolAlpha, ToolBeta | ToolAlpha, ToolBeta | ToolAlpha | 1.000 | 1.000 | 1.000 | 1.000 | - |
+| smoke-backend-frameworks | ok | 165 | ToolAlpha, ToolBeta | ToolAlpha, ToolBeta | ToolAlpha | 1.000 | 1.000 | 1.000 | 1.000 | - |
 | smoke-vector-db-rag | ok | 5 | ToolAlpha, ToolBeta | ToolAlpha, ToolBeta | ToolAlpha | 1.000 | 1.000 | 1.000 | 1.000 | - |
 | smoke-auth-provider | ok | 5 | ToolAlpha, ToolBeta | ToolAlpha, ToolBeta | ToolAlpha | 1.000 | 1.000 | 1.000 | 1.000 | - |
 | smoke-observability | ok | 5 | ToolAlpha, ToolBeta | ToolAlpha, ToolBeta | ToolAlpha | 1.000 | 1.000 | 1.000 | 1.000 | - |
-| smoke-ci-tools | ok | 4 | ToolAlpha, ToolBeta | ToolAlpha, ToolBeta | ToolAlpha | 1.000 | 1.000 | 1.000 | 1.000 | - |
+| smoke-ci-tools | ok | 5 | ToolAlpha, ToolBeta | ToolAlpha, ToolBeta | ToolAlpha | 1.000 | 1.000 | 1.000 | 1.000 | - |

@@ -207,9 +207,16 @@ class AgentNodes:
         attempt = state.get("attempt", 1)
         logger.info("research_tool_started", tool=tool_name, attempt=attempt)
 
+        # Retry diversity: a second attempt uses a different query so the
+        # search cache does not return the same URLs that already failed.
+        query = (
+            f"{tool_name} official site"
+            if attempt == 1
+            else f"{tool_name} features pricing documentation"
+        )
         search_results, search_error = self._search(
-            f"{tool_name} official site",
-            limit=3,
+            query,
+            limit=self.settings.search_results_limit,
         )
         if not search_results:
             return {
