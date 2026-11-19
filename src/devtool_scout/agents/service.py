@@ -3,12 +3,15 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+import structlog
 from langgraph.checkpoint.sqlite import SqliteSaver
 from langgraph.types import Command
 
 from ..config import Settings, get_settings
 from ..models import ResearchReport
 from .graph import build_agent_graph
+
+logger = structlog.get_logger(__name__)
 
 
 class ResearchAgent:
@@ -58,6 +61,19 @@ class ResearchAgent:
                 github=self.github,
                 checkpointer=checkpointer,
             )
+            existing = graph.get_state(config).values
+            if existing:
+                # run() is always a fresh run — resume only happens via
+                # Command(resume=...) inside this call. Re-invoking on a
+                # thread that already has state would merge prior evidence
+                # into this run through the operator.add reducers.
+                fresh = f"{config['configurable']['thread_id']}-{uuid.uuid4().hex[:8]}"
+                logger.warning(
+                    "thread_query_mismatch_fresh_id",
+                    requested=config["configurable"]["thread_id"],
+                    assigned=fresh,
+                )
+                config["configurable"]["thread_id"] = fresh
             result = graph.invoke(initial_state, config=config)
             while "__interrupt__" in result:
                 decision = (

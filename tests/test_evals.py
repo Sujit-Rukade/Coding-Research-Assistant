@@ -260,7 +260,7 @@ def test_lenient_matching_rejects_false_positives() -> None:
 
 def test_predicted_tools_skips_failed_workers() -> None:
     from devtool_scout.evals.metrics import predicted_tools_from_state
-    from devtool_scout.models import ToolResearchResult, CompanyInfo, ResearchReport
+    from devtool_scout.models import CompanyInfo, ResearchReport, ToolResearchResult
 
     ok = ToolResearchResult(tool_name="FastAPI", company=CompanyInfo.model_construct())
     failed = ToolResearchResult(

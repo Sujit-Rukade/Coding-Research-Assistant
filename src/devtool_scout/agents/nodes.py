@@ -26,6 +26,15 @@ from .state import ResearchGraphState
 logger = structlog.get_logger(__name__)
 
 
+def _normalize_text(value: str) -> str:
+    return re.sub(r"\s+", " ", value).strip().lower()
+
+
+def _quote_grounded(quote: str, normalized_content: str) -> bool:
+    normalized_quote = _normalize_text(quote)
+    return bool(normalized_quote) and normalized_quote in normalized_content
+
+
 class AgentNodes:
     def __init__(
         self,
@@ -171,13 +180,23 @@ class AgentNodes:
             logger.warning("citation_extraction_failed", tool=tool_name, error=str(exc))
             return []
 
-        citations = []
         slug = self._slug(tool_name)
+        normalized_content = _normalize_text(content)
+        citations = []
+        dropped = 0
         for index, citation in enumerate(extraction.citations[:4], start=1):
-            citation.id = f"{slug}-C{index}"
+            # Grounding check: a citation quote must be a substring of the
+            # scraped page (whitespace-normalized). Invented or paraphrased
+            # quotes are dropped rather than published as evidence.
+            if not _quote_grounded(citation.quote, normalized_content):
+                dropped += 1
+                continue
+            citation.id = f"{slug}-C{index - dropped}"
             if not citation.source_url:
                 citation.source_url = source_url
             citations.append(citation)
+        if dropped:
+            logger.info("ungrounded_citations_dropped", tool=tool_name, count=dropped)
         return citations
 
     @staticmethod
@@ -368,8 +387,20 @@ class AgentNodes:
             )
 
         report.query = state["query"]
-        if not report.citations:
-            report.citations = all_citations
+        # Ground report citations in worker-extracted evidence: keep only
+        # synthesized citations whose quote matches an extracted one
+        # (substring either direction). Unverified citations are dropped.
+        extracted_quotes = {_normalize_text(c.quote) for c in all_citations if c.quote}
+        grounded = [
+            c
+            for c in report.citations
+            if _normalize_text(c.quote)
+            and any(
+                _normalize_text(c.quote) in q or q in _normalize_text(c.quote)
+                for q in extracted_quotes
+            )
+        ]
+        report.citations = grounded or all_citations
         report.metrics = RunMetrics(
             llm_calls=1 + (len(state.get("tool_results", [])) * 2) + 1,
             retrieval_calls=len(state.get("tool_results", [])) * 2,

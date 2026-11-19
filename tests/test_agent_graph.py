@@ -200,3 +200,78 @@ def test_agent_graph_tolerates_none_worker_and_synthesizer_output() -> None:
     assert result["report"] is not None
     assert result["report"].recommended_tool
     assert all(item.error is None for item in result["tool_results"])
+
+
+def test_citation_extraction_drops_ungrounded_quotes() -> None:
+    """Extracted citations must quote the scraped text verbatim.
+
+    The LLM can paraphrase or invent quotes; publishing them as evidence
+    would fabricate sources. Ungrounded quotes are dropped before ids are
+    assigned, so surviving ids stay sequential.
+    """
+    from devtool_scout.agents.nodes import AgentNodes
+    from devtool_scout.models import Citation, CitationExtraction
+
+    page_text = "LangGraph supports durable checkpoints and parallel workers."
+    extraction = CitationExtraction(
+        citations=[
+            Citation(
+                claim="grounded",
+                quote="supports durable checkpoints",  # substring of page
+                source_url="",
+            ),
+            Citation(
+                claim="invented",
+                quote="this sentence never appears in the source",
+                source_url="https://evil.example",
+            ),
+        ]
+    )
+    stub = SimpleNamespace(
+        invoke=lambda messages: extraction,
+    )
+    llm = SimpleNamespace(with_structured_output=lambda schema, **kw: stub)
+    nodes = AgentNodes(
+        settings=Settings(devtool_scout_offline=True),
+        llm=llm,
+        retrieval=SimpleNamespace(),
+        github=SimpleNamespace(),
+    )
+
+    citations = nodes._extract_citations("LangGraph", page_text, "https://x.dev")
+
+    assert [c.claim for c in citations] == ["grounded"]
+    assert citations[0].id == "langgraph-C1"
+    assert citations[0].source_url == "https://x.dev"
+
+
+def test_run_isolates_reused_thread_id(tmp_path: Any) -> None:
+    """A fresh run() on an existing checkpoint thread must not merge prior
+    reducer state — it forks to an isolated thread id instead."""
+    from structlog.testing import capture_logs
+
+    settings = Settings(
+        devtool_scout_offline=True,
+        checkpoint_db=str(tmp_path / "cp.db"),
+    )
+    agent = ResearchAgent(settings=settings)
+
+    first = agent.run("query alpha", thread_id="shared")
+    assert first is not None
+
+    # Different query on the same thread → must isolate.
+    with capture_logs() as logs:
+        second = agent.run("query beta", thread_id="shared")
+    assert second is not None
+    assert second.query == "query beta"
+    assert any(
+        e.get("event") == "thread_query_mismatch_fresh_id" for e in logs
+    )
+
+    # Identical query re-run also forks — invoke is never a resume.
+    with capture_logs() as logs:
+        third = agent.run("query beta", thread_id="shared")
+    assert third is not None
+    assert any(
+        e.get("event") == "thread_query_mismatch_fresh_id" for e in logs
+    )
