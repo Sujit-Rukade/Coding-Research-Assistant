@@ -26,6 +26,11 @@ class CacheManager:
 
 
 @lru_cache
-def get_cache() -> CacheManager:
+def get_cache(
+    cache_dir: str | None = None, ttl_seconds: int | None = None
+) -> CacheManager:
     settings = get_settings()
-    return CacheManager(settings.cache_dir, settings.cache_ttl_seconds)
+    return CacheManager(
+        cache_dir or settings.cache_dir,
+        ttl_seconds or settings.cache_ttl_seconds,
+    )

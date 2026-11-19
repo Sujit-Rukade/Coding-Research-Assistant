@@ -7,7 +7,7 @@ from fastapi.responses import StreamingResponse
 from .. import __version__
 from ..config import Settings
 from ..logging import configure_logging
-from .jobs import ResearchJob, ResearchJobManager
+from .jobs import JobLimitError, ResearchJob, ResearchJobManager
 from .schemas import (
     HealthResponse,
     ResearchAccepted,
@@ -70,7 +70,10 @@ def create_app(
         status_code=status.HTTP_202_ACCEPTED,
     )
     async def create_research(request: ResearchRequest) -> ResearchAccepted:
-        job = manager.start(request)
+        try:
+            job = manager.start(request)
+        except JobLimitError as exc:
+            raise HTTPException(status_code=429, detail=str(exc)) from exc
         return ResearchAccepted(
             job_id=job.job_id,
             status=job.status,

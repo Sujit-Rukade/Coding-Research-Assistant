@@ -93,7 +93,9 @@ class RetrievalService:
         firecrawl: FirecrawlService | None = None,
     ) -> None:
         self.settings = settings or get_settings()
-        self.cache = cache or get_cache()
+        self.cache = cache or get_cache(
+            self.settings.cache_dir, self.settings.cache_ttl_seconds
+        )
         free_provider = FreeRetrievalProvider(
             search_client
             or DuckDuckGoSearch(timeout_seconds=self.settings.request_timeout_seconds),

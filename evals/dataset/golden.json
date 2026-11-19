@@ -101,7 +101,7 @@
     "id": "python-orm",
     "subset": "full",
     "query": "best ORM for a production Python application",
-    "expected_tools": ["SQLAlchemy", "Django ORM", "Prisma", "Tortoise ORM"],
+    "expected_tools": ["SQLAlchemy", "Django ORM", "SQLModel", "Tortoise ORM"],
     "must_include": ["SQLAlchemy"],
     "must_exclude": ["Oracle"],
     "expected_fields": {

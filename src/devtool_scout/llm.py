@@ -27,6 +27,20 @@ class RateLimiter:
             self._last = time.monotonic()
 
 
+_RATE_LIMITERS: dict[float, "RateLimiter"] = {}
+_RATE_LIMITERS_LOCK = threading.Lock()
+
+
+def get_rate_limiter(requests_per_minute: float) -> "RateLimiter":
+    """Process-wide limiter keyed by RPM — all agents/jobs share one bucket."""
+    with _RATE_LIMITERS_LOCK:
+        limiter = _RATE_LIMITERS.get(requests_per_minute)
+        if limiter is None:
+            limiter = RateLimiter(60.0 / requests_per_minute)
+            _RATE_LIMITERS[requests_per_minute] = limiter
+        return limiter
+
+
 class ThrottledStructuredOutput:
     """Structured-output wrapper that paces invokes through a shared limiter."""
 
@@ -184,5 +198,5 @@ def create_llm(
         kwargs["google_api_key"] = settings.google_key
     llm = init_chat_model(model=model, model_provider=settings.llm_provider, **kwargs)
     if settings.llm_requests_per_minute > 0:
-        return ThrottledLLM(llm, RateLimiter(60.0 / settings.llm_requests_per_minute))
+        return ThrottledLLM(llm, get_rate_limiter(settings.llm_requests_per_minute))
     return llm

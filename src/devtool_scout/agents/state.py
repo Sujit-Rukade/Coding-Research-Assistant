@@ -13,6 +13,10 @@ class ResearchGraphState(TypedDict, total=False):
     attempt: int
     tool_results: Annotated[list[ToolResearchResult], operator.add]
 
+    llm_calls: Annotated[int, operator.add]
+    retrieval_calls: Annotated[int, operator.add]
+    github_calls: Annotated[int, operator.add]
+
     iteration: int
     max_iterations: int
     min_evidence_score: float

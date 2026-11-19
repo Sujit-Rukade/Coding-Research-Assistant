@@ -64,6 +64,7 @@ class ToolResearchResult(BaseModel):
     evidence_score: float = 0.0
     attempts: int = 1
     error: str | None = None
+    evidence_excerpt: str = ""
 
 
 class ReportSection(BaseModel):

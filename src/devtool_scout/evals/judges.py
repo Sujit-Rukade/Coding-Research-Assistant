@@ -78,6 +78,16 @@ class LLMJudge:
             "summary": report.summary,
             # Citations first so truncation preserves what is being scored.
             "citations": [citation.model_dump(mode="json") for citation in report.citations],
+            # Scraped evidence excerpts let the judge verify grounding against
+            # source text rather than judging format alone.
+            "evidence_excerpts": [
+                {
+                    "tool_name": result.tool_name,
+                    "excerpt": result.evidence_excerpt[:1200],
+                }
+                for result in state.get("tool_results", [])
+                if getattr(result, "evidence_excerpt", "")
+            ],
             "sections": [section.model_dump(mode="json") for section in report.sections],
         }
         messages: list[BaseMessage] = [
@@ -85,7 +95,8 @@ class LLMJudge:
                 content=(
                     "You are evaluating a developer-tool research report. Score "
                     "citation_faithfulness from 0.0 to 1.0 based on whether each "
-                    "claim is directly supported by its quote. Score "
+                    "claim is directly supported by its quote AND the quote "
+                    "appears in evidence_excerpts. Score "
                     "recommendation_quality from 1.0 to 5.0 based on correctness, "
                     "constraint fit, actionability, and evidence use."
                 )

@@ -32,6 +32,8 @@ class Settings(BaseSettings):
     search_results_limit: int = 5
     checkpoint_db: str = ".cache/devtool_scout/checkpoints.sqlite"
     max_research_attempts: int = 2
+    api_max_jobs: int = 500
+    api_max_concurrent_jobs: int = 4
     min_evidence_score: float = 0.6
 
     @property

@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-11-19T01:50:48.866182+00:00",
+  "generated_at": "2026-11-19T02:05:34.321439+00:00",
   "subset": "smoke",
   "model": "gemini-3.8-flash",
   "model_provider": "google_genai",
   "offline": true,
   "manifest": {
-    "generated_at": "2026-11-19T01:50:48.866182+00:00",
-    "git_commit": "edf098c2a375b7ad0f2356c568bda2a4b0782380",
+    "generated_at": "2026-11-19T02:05:34.321439+00:00",
+    "git_commit": "363dad17272302fcb97640c6f670dc96a67b3a29",
     "dataset_path": "evals\\dataset\\golden.json",
-    "dataset_sha256": "80a9e83efc39adcbbccf09ce82d3d64fee68811cdc510bb1eb68ad6af18b13c4",
+    "dataset_sha256": "805fc226ff2098825bd1b8132d7039b7b9ad00b746c886edda2fb76372a1ed27",
     "subset": "smoke",
     "offline": true,
     "model": "gemini-3.8-flash",
@@ -20,7 +20,7 @@
     "min_evidence_score": 0.6,
     "llm_requests_per_minute": 0.0,
     "python_version": "3.13.16",
-    "command": "F:\\AI-Research\\advanced-agent\\.venv\\Scripts\\devtool-scout evals run --subset smoke --offline --judge offline"
+    "command": "F:\\AI-Research\\advanced-agent\\.venv\\Scripts\\devtool-scout evals run --subset smoke --offline --judge offline --gate"
   },
   "summary": {
     "cases": 5,
@@ -36,8 +36,8 @@
     "citation_faithfulness": 1.0,
     "recommendation_quality": 4.0,
     "success_rate": 1.0,
-    "mean_duration_ms": 34.2,
-    "p50_duration_ms": 5.0,
+    "mean_duration_ms": 33.4,
+    "p50_duration_ms": 4.0,
     "p95_duration_ms": 151.0,
     "total_llm_calls": 30,
     "total_retrieval_calls": 20,
@@ -118,7 +118,7 @@
       },
       "run": {
         "success": true,
-        "duration_ms": 5,
+        "duration_ms": 4,
         "llm_calls": 6,
         "retrieval_calls": 4,
         "github_calls": 2,
@@ -160,7 +160,7 @@
       },
       "run": {
         "success": true,
-        "duration_ms": 5,
+        "duration_ms": 4,
         "llm_calls": 6,
         "retrieval_calls": 4,
         "github_calls": 2,
@@ -202,7 +202,7 @@
       },
       "run": {
         "success": true,
-        "duration_ms": 5,
+        "duration_ms": 4,
         "llm_calls": 6,
         "retrieval_calls": 4,
         "github_calls": 2,
@@ -244,7 +244,7 @@
       },
       "run": {
         "success": true,
-        "duration_ms": 5,
+        "duration_ms": 4,
         "llm_calls": 6,
         "retrieval_calls": 4,
         "github_calls": 2,

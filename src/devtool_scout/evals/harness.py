@@ -42,6 +42,10 @@ MetricName = Literal[
     "citation_valid_rate",
     "citation_faithfulness",
     "recommendation_quality",
+    "success_rate",
+    "valid_recommendation_rate",
+    "total_llm_calls",
+    "total_retrieval_calls",
 ]
 
 GATED_METRICS: tuple[MetricName, ...] = (
@@ -53,7 +57,20 @@ GATED_METRICS: tuple[MetricName, ...] = (
     "citation_valid_rate",
     "citation_faithfulness",
     "recommendation_quality",
+    "success_rate",
+    "valid_recommendation_rate",
 )
+
+# Absolute floors: the gate must also fire when the run degrades in ways the
+# baseline-relative check cannot see (empty metric set, crashed cases).
+GATED_ABSOLUTE_FLOORS: dict[str, float] = {
+    "success_rate": 0.8,
+    "valid_recommendation_rate": 0.8,
+}
+
+# Resource ceiling: a change that silently doubles model calls is a
+# regression even when metric values hold.
+GATED_RESOURCE_FACTOR = 1.5
 
 
 class EvalHarness:
@@ -441,5 +458,23 @@ def gate_report(
             failures.append(
                 f"{metric}: baseline={baseline_value:.3f} current={current_value:.3f} "
                 f"drop={drop:.3f} threshold={threshold:.3f}"
+            )
+    for floor_metric, floor in GATED_ABSOLUTE_FLOORS.items():
+        current_value = current_summary.get(floor_metric)
+        if current_value is not None and float(current_value) < floor:
+            failures.append(
+                f"{floor_metric}: current={float(current_value):.3f} "
+                f"below absolute floor {floor:.3f}"
+            )
+    for counter in ("total_llm_calls", "total_retrieval_calls"):
+        baseline_value = baseline_summary.get(counter)
+        current_value = current_summary.get(counter)
+        if baseline_value is None or current_value is None:
+            continue
+        ceiling = float(baseline_value) * GATED_RESOURCE_FACTOR
+        if float(current_value) > ceiling:
+            failures.append(
+                f"{counter}: baseline={baseline_value} current={current_value} "
+                f"exceeds {GATED_RESOURCE_FACTOR}x ceiling"
             )
     return failures

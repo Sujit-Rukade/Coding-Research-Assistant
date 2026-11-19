@@ -15,6 +15,11 @@ from .schemas import JobStatus, ResearchRequest, StreamEvent
 
 logger = structlog.get_logger(__name__)
 
+
+class JobLimitError(RuntimeError):
+    pass
+
+
 _GRAPH_NODE_NAMES = {"planner", "research_tool", "critic", "approval_gate", "synthesizer"}
 _TERMINAL_STATUSES = {JobStatus.COMPLETED, JobStatus.FAILED}
 _STREAM_HEARTBEAT_SECONDS = 15.0
@@ -103,6 +108,21 @@ class ResearchJobManager:
         self._tasks: set[asyncio.Task[None]] = set()
 
     def start(self, request: ResearchRequest) -> ResearchJob:
+        # Bounded registry: evict oldest terminal jobs once over capacity,
+        # and refuse new work while too many jobs are still in flight.
+        max_jobs = getattr(self.settings, "api_max_jobs", 500)
+        if len(self._jobs) >= max_jobs:
+            terminal = sorted(
+                (j for j in self._jobs.values() if j.status in _TERMINAL_STATUSES),
+                key=lambda j: j.updated_at,
+            )
+            for old in terminal[: len(self._jobs) - max_jobs + 1]:
+                self._jobs.pop(old.job_id, None)
+        active = sum(
+            1 for j in self._jobs.values() if j.status not in _TERMINAL_STATUSES
+        )
+        if active >= getattr(self.settings, "api_max_concurrent_jobs", 4):
+            raise JobLimitError("too many concurrent research jobs")
         now = datetime.now(UTC)
         job = ResearchJob(
             job_id=uuid.uuid4().hex,
@@ -171,6 +191,9 @@ class ResearchJobManager:
                 "require_approval": False,
                 "approved": True,
                 "tool_results": [],
+            "llm_calls": 0,
+            "retrieval_calls": 0,
+            "github_calls": 0,
             }
             graph = self._graph_builder(settings=self.settings)
             async for raw_event in graph.astream_events(

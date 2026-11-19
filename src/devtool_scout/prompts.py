@@ -33,8 +33,13 @@ class DeveloperToolsPrompts:
                             Pay special attention to programming languages, frameworks, APIs, SDKs, and development workflows."""
 
     @staticmethod
-    def tool_analysis_user(company_name: str, content: str) -> str:
-        return f"""Company/Tool: {company_name}
+    def tool_analysis_user(
+        company_name: str, content: str, context: str = ""
+    ) -> str:
+        context_block = (
+            f"Research context: {context}\n\n" if context else ""
+        )
+        return f"""{context_block}Company/Tool: {company_name}
                 Website Content: {truncate_text(content, 1800)}
 
                 Analyze this content from a developer's perspective and provide:

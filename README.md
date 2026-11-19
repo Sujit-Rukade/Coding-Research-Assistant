@@ -305,14 +305,14 @@ uv run pytest
 uv run devtool-scout evals run --subset smoke --offline --judge offline --gate
 ```
 
-Current local verification: **26 tests passing**, strict mypy clean, ruff clean, offline eval gate passing.
+Current local verification: **41 tests passing**, strict mypy clean, ruff clean, offline eval gate passing.
 
 ## Current limitations
 
 - Free DDG search quality is variable and can return non-official or weak sources.
-- Full live-provider eval results have not been published yet.
-- Runtime metrics are approximate call counts, not real token/latency/cost traces.
-- API jobs/events are in-memory; there is no durable queue, auth, rate limiting, or multi-tenant isolation.
+- Live-provider eval results are published in `docs/benchmarks.md` (two runs, honest limitations noted).
+- Runtime counters are real (reducer-accumulated call counts), but token usage, per-node latency, and cost are not yet traced.
+- API jobs/events are bounded in-memory (eviction + concurrency limit); there is still no durable queue, auth, or multi-tenant isolation.
 - API streaming does not currently expose SQLite checkpoint resume; CLI checkpointing does.
-- GitHub repo discovery uses basic URL extraction rather than full repo matching.
+- GitHub repo URLs are validated against tool name; cross-repo false positives are possible.
 - Docker/Compose files are present, but a live hosted deployment is not included yet.

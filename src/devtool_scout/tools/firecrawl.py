@@ -3,12 +3,33 @@ from typing import Any
 
 import structlog
 from firecrawl import FirecrawlApp, ScrapeOptions
-from tenacity import retry, stop_after_attempt, wait_exponential_jitter
+from tenacity import (
+    retry,
+    retry_if_exception,
+    stop_after_attempt,
+    wait_exponential_jitter,
+)
 
 from ..config import get_settings
 from .retrieval_types import ScrapedPage, SearchResponse, SearchResult
 
 logger = structlog.get_logger(__name__)
+
+# Auth/quota errors are not transient — retrying them burns quota and delays
+# the provider-fallback path for no benefit.
+_NON_RETRYABLE_PATTERNS = ("401", "402", "403", "404", "unauthorized", "forbidden", "api key", "apikey")
+
+
+def _is_retryable(exc: BaseException) -> bool:
+    status = getattr(exc, "status_code", None) or getattr(exc, "status", None)
+    if status is not None:
+        try:
+            return int(status) >= 500 or int(status) == 429
+        except (TypeError, ValueError):
+            pass
+    message = str(exc).lower()
+    return not any(pattern in message for pattern in _NON_RETRYABLE_PATTERNS)
+
 
 
 class FirecrawlService:
@@ -17,26 +38,48 @@ class FirecrawlService:
         if not resolved_api_key:
             raise ValueError("Missing FIRECRAWL_API_KEY environment variable")
         self.app = FirecrawlApp(api_key=resolved_api_key)
+        self._unavailable = False
 
     @retry(
         stop=stop_after_attempt(3),
         wait=wait_exponential_jitter(initial=0.5, max=5),
+        retry=retry_if_exception(_is_retryable),
         reraise=True,
     )
     def search(self, query: str, limit: int = 5) -> Any:
-        return self.app.search(
-            query=query,
-            limit=limit,
-            scrape_options=ScrapeOptions(formats=["markdown"]),
-        )
+        self._guard()
+        try:
+            return self.app.search(
+                query=query,
+                limit=limit,
+                scrape_options=ScrapeOptions(formats=["markdown"]),
+            )
+        except Exception as exc:
+            self._mark_dead(exc)
+            raise
 
     @retry(
         stop=stop_after_attempt(3),
         wait=wait_exponential_jitter(initial=0.5, max=5),
+        retry=retry_if_exception(_is_retryable),
         reraise=True,
     )
     def scrape(self, url: str) -> Any:
-        return self.app.scrape_url(url, formats=["markdown"])
+        self._guard()
+        try:
+            return self.app.scrape_url(url, formats=["markdown"])
+        except Exception as exc:
+            self._mark_dead(exc)
+            raise
+
+    def _guard(self) -> None:
+        if getattr(self, "_unavailable", False):
+            raise RuntimeError("firecrawl disabled after non-retryable error")
+
+    def _mark_dead(self, exc: Exception) -> None:
+        if not _is_retryable(exc):
+            self._unavailable = True
+            logger.warning("firecrawl_disabled", error=str(exc))
 
     def search_companies(self, query: str, num_results: int = 5) -> Any:
         try:

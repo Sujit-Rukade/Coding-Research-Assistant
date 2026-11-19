@@ -35,6 +35,13 @@ def _quote_grounded(quote: str, normalized_content: str) -> bool:
     return bool(normalized_quote) and normalized_quote in normalized_content
 
 
+def _tool_aspect(tool_name: str, sub_questions: list[str]) -> str:
+    for question in sub_questions:
+        if tool_name.lower() in question.lower():
+            return question
+    return ""
+
+
 class AgentNodes:
     def __init__(
         self,
@@ -137,17 +144,22 @@ class AgentNodes:
         return {
             "sub_questions": plan.sub_questions,
             "candidate_tools": candidate_tools,
+            "llm_calls": 1,
             "iteration": 0,
             "requeue_tools": [],
             "approved": False,
             "report": None,
         }
 
-    def _analyze_company_content(self, tool_name: str, content: str) -> CompanyAnalysis:
+    def _analyze_company_content(
+        self, tool_name: str, content: str, context: str = ""
+    ) -> CompanyAnalysis:
         structured_llm = self.llm.with_structured_output(CompanyAnalysis)
         messages: list[BaseMessage] = [
             SystemMessage(content=self.prompts.TOOL_ANALYSIS_SYSTEM),
-            HumanMessage(content=self.prompts.tool_analysis_user(tool_name, content)),
+            HumanMessage(
+                content=self.prompts.tool_analysis_user(tool_name, content, context)
+            ),
         ]
         try:
             analysis = cast(CompanyAnalysis, structured_llm.invoke(messages))
@@ -228,15 +240,23 @@ class AgentNodes:
 
         # Retry diversity: a second attempt uses a different query so the
         # search cache does not return the same URLs that already failed.
+        # When the planner emitted a sub-question naming this tool, that
+        # aspect drives the retry query instead of a fixed fallback.
+        aspect = _tool_aspect(tool_name, state.get("sub_questions", []))
         query = (
             f"{tool_name} official site"
             if attempt == 1
-            else f"{tool_name} features pricing documentation"
+            else f"{tool_name} {aspect or 'features pricing documentation'}"
+        )
+        context = (
+            f"User query: {state.get('query', '')}"
+            + (f"; focus aspect: {aspect}" if aspect else "")
         )
         search_results, search_error = self._search(
             query,
             limit=self.settings.search_results_limit,
         )
+        retrieval_calls = 1
         if not search_results:
             return {
                 "tool_results": [
@@ -250,7 +270,8 @@ class AgentNodes:
                         attempts=attempt,
                         error=search_error or "no_search_result",
                     )
-                ]
+                ],
+            "retrieval_calls": retrieval_calls,
             }
 
         url = ""
@@ -261,6 +282,7 @@ class AgentNodes:
             if not candidate_url:
                 continue
             candidate_markdown, candidate_error = self._scrape(candidate_url)
+            retrieval_calls += 1
             if candidate_markdown:
                 url = candidate_url
                 markdown = candidate_markdown
@@ -282,10 +304,11 @@ class AgentNodes:
                         attempts=attempt,
                         error=scrape_error or "insufficient_evidence",
                     )
-                ]
+                ],
+            "retrieval_calls": retrieval_calls,
             }
 
-        analysis = self._analyze_company_content(tool_name, markdown)
+        analysis = self._analyze_company_content(tool_name, markdown, context)
         citations = self._extract_citations(tool_name, markdown, url)
         try:
             github = self.github.get_repo_signals(tool_name, url, markdown)
@@ -321,8 +344,12 @@ class AgentNodes:
                     github=github,
                     evidence_score=score,
                     attempts=attempt,
+                    evidence_excerpt=markdown[:1500],
                 )
-            ]
+            ],
+            "llm_calls": 2,
+            "retrieval_calls": retrieval_calls,
+            "github_calls": 1,
         }
 
     def critic(self, state: ResearchGraphState) -> dict[str, Any]:
@@ -401,10 +428,12 @@ class AgentNodes:
             )
         ]
         report.citations = grounded or all_citations
+        # Real counters accumulated through operator.add reducer channels,
+        # plus this node's own structured-output call.
         report.metrics = RunMetrics(
-            llm_calls=1 + (len(state.get("tool_results", [])) * 2) + 1,
-            retrieval_calls=len(state.get("tool_results", [])) * 2,
-            github_calls=sum(1 for result in latest if result.github is not None),
+            llm_calls=state.get("llm_calls", 0) + 1,
+            retrieval_calls=state.get("retrieval_calls", 0),
+            github_calls=state.get("github_calls", 0),
             critic_iterations=state.get("iteration", 0),
         )
         logger.info("synthesis_completed", recommended_tool=report.recommended_tool)
