@@ -59,6 +59,12 @@ Artifacts: `evals/live/2026-11-17/run-1/`, `evals/live/2026-11-17/run-2/`
   "Chroma" ≡ "ChromaDB", "Traefik" ≡ "Traefik Proxy"). Both numbers are
   reported — the exact↔lenient gap quantifies how much of a "miss" is naming
   surface-form vs a genuinely wrong/missing tool.
+- **Citation coverage** — referential integrity: of the citation IDs that report
+  sections reference, the share that exist in the report's citation list. It
+  does not measure whether a claim is supported by its source.
+- **Constraint fit** — `passed / checks` over a case's `must_include` and
+  `must_exclude` lists, exact-normalized matching. Cases with no constraints
+  score 1.0 (see limitations).
 
 ## Critic A/B benchmark (`gemini-3.1-flash-lite`, same dataset/config)
 
@@ -85,7 +91,9 @@ Controlled comparison of the bounded critic: `MAX_RESEARCH_ATTEMPTS=1`
 | Critic iterations | 16 | 22 | 6 requeues |
 
 **Verdict:** on this model, the critic's measurable benefit is ~zero —
-6 cases triggered requeues and **no case-level metric changed**. Root cause:
+6 cases triggered requeues and **none of those 6 cases changed on any
+deterministic metric** (one other case, `python-orm`, moved precision because
+its recommended-tool string changed). Root cause:
 retries run at `temperature=0` against the *same* scraped content, so a `None`
 structured-output failure deterministically reproduces itself. The critic
 rescues *stochastic* failures (run-2's earlier `gemini-3.5-flash-lite` run
@@ -97,6 +105,56 @@ extra worker pass (+13% calls), not an unbounded retry loop. To make retries
 temperature, or a modified prompt — not an identical re-invocation.
 
 Artifacts: `evals/live/2026-11-17/critic-off/`, `evals/live/2026-11-17/critic-on/`.
+
+**Confound to keep in mind:** the two arms did not share cache state. critic-off
+ran first (82 cache hits, 68 misses); critic-on ran afterwards on a fully warm
+cache (174 hits, 0 misses). Both arms therefore read the same pages, which
+isolates the critic's effect on model calls, but the duration deltas above are
+not a clean comparison. The LLM-call delta (+13.2%) is the number to trust.
+Since this benchmark, second attempts issue a different search query; that
+change has not been re-measured.
+
+## Repeat run with a separate judge model (rep-2)
+
+Same system configuration as critic-on (`gemini-3.1-flash-lite`,
+`MAX_RESEARCH_ATTEMPTS=2`), run a day later with
+`--judge-model gemini-3.5-flash-lite`. Manifest commit: `90d9905`.
+
+| Metric | critic-on (rep-1) | rep-2 |
+|---|---|---|
+| Run completion rate | 100% (16/16) | 100% (16/16) |
+| Valid recommendation rate | 93.75% (15/16) | 100% (16/16) |
+| Tool recall (exact / lenient) | 0.526 / 0.719 | 0.526 / 0.719 |
+| Tool precision (exact / lenient) | 0.430 / 0.592 | 0.438 / 0.607 |
+| Field accuracy | 0.575 | 0.700 |
+| Constraint fit | 0.813 | 0.813 |
+| Citation coverage | 1.000 | 1.000 |
+| Citation faithfulness (judge) | 0.821 | 0.947 |
+| Recommendation quality (judge, /5) | 4.09 | 4.125 |
+| Judge model | `gemini-3.1-flash-lite` (system model) | `gemini-3.5-flash-lite` |
+| Total LLM calls | 206 | 198 |
+| Total retrieval calls | 174 | 166 |
+| Cache hits / misses | 174 / 0 | 22 / 144 |
+| Provider failures / fallbacks | 0 / 0 | 5 / 5 |
+| Critic iterations | 22 | 22 |
+| p50 duration | 74.5s | 71.7s |
+
+How to read it:
+
+- Planner candidate sets were identical in 12 of 16 cases and aggregate recall
+  was identical. At temperature 0 that is expected; two runs are not a variance
+  estimate.
+- The final recommended tool differed in 8 of 16 cases (6 substantive changes,
+  2 formatting variants). The final answer is not reproducible run to run.
+- The recommended tool was inside the labelled set in 10 of 16 cases under
+  lenient matching in both runs (8 and 7 under exact matching).
+- The two faithfulness scores come from different reports as well as different
+  judges, so the 0.821 to 0.947 difference does not isolate judge variance.
+  Scoring the same stored reports with both judges would.
+- All 5 provider failures in rep-2 were followed by a successful fallback; no
+  case failed.
+
+Artifacts: `evals/live/2026-11-18/critic-on-rep2/`.
 
 ## Retrieval cache A/B benchmark (no LLM calls)
 
@@ -154,6 +212,11 @@ before it runs.
 
 ## Honest limitations
 
+- **Every live run here predates the post-audit hardening commits** (`f7e6623`
+  onward: quote verification for citations, stricter predicted-tool and
+  validity rules, retry query diversity, judge payload changes). The numbers
+  describe the system and the metric definitions as they were at run time. No
+  run on the current code has been published yet.
 - **Only 2 repetitions, not the planned 3** — the Gemini free-tier daily quota
   (500 requests/day for this model) was exhausted during rep 2's final case.
   The last case completed via fallback after planner 429s and is counted
@@ -161,15 +224,19 @@ before it runs.
 - **Judge scores use the same model family** as the system under test — a known
   self-grading bias. `citation_faithfulness` and `recommendation_quality`
   should be read as directional, not absolute. `--judge-model` now supports a
-  separate judge model; recorded runs predate it (their
-  `manifest.judge_model` is absent/`null`).
+  separate judge model; the four 2026-11-17 runs predate it (their
+  `manifest.judge_model` is absent) and rep-2 used it. At run time the judge
+  payload also included `expected_tools`, was cut at 4,000 characters with
+  citations last, and contained no source text, so treat every judge score
+  here as rough.
 - **p95 of run-2 (923s) is inflated** by provider retry delays on the final
   quota-degraded case. p50 (126s) is the more representative latency number.
-- **Manifest `git_commit` is `d1d1076` for all recorded runs** — the code was
+- **Manifest `git_commit` is `d1d1076` for the four 2026-11-17 runs** — the code was
   uncommitted at benchmark time (the repo predates these results). The
   benchmarked code has since been committed as `cb540fb`; the run-1↔run-2
   delta is described in "What run-1 found". Future manifests will resolve to
-  commits that actually contain the benchmarked code.
+  commits that actually contain the benchmarked code (rep-2's manifest
+  resolves to `90d9905`, which does).
 - **Lenient metrics are re-scored, not re-run** — `rescored_metrics.json` files
   are derived from the same stored expected/predicted labels, so they share
   each run's provenance exactly. The original `report.json` files are
@@ -181,6 +248,12 @@ before it runs.
 - run-1 and run-2 differ in *both* code and cache warmth — the improvement is
   primarily attributable to the fix (crash elimination), but the artifacts are
   reported as-is without a controlled ablation.
+- **Constraint fit is inflated** — 6 of 16 cases have no constraints and score
+  1.0 automatically; on the 10 constrained cases the mean is 0.70 (8 of 11
+  must-include tools surfaced).
+- **Durations are rate-limit bound** — runs were paced at 10-15 requests/minute,
+  so ~12 LLM calls per case is 50-75 s of spacing. They do not measure system
+  latency.
 
 ## How to reproduce
 

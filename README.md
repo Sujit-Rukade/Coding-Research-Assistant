@@ -12,7 +12,7 @@ It is intentionally built like a small AI platform project rather than a prompt-
 - **Evaluation:** 16-case golden dataset, deterministic metrics, judge scoring, JSON/Markdown reports, CI regression gate
 - **Service shape:** FastAPI background jobs, status polling, and replayable SSE progress events
 - **Cost awareness:** runs end-to-end on a `$0` local/free stack with `ddgs`, `httpx`, and `trafilatura`; Firecrawl is optional
-- **Testability:** deterministic offline LLM/retrieval/GitHub fixtures, cassette-backed HTTP replay, strict typing — **79% branch coverage**, 70% floor enforced in CI
+- **Testability:** deterministic offline LLM/retrieval/GitHub fixtures, cassette-backed HTTP replay, strict typing — **78% branch coverage**, 70% floor enforced in CI
 - **Measured caching:** retrieval cache A/B (no LLM calls) shows **100% of repeat provider calls eliminated**, mean retrieval latency 3.2s → 0.1ms warm (`evals/live/cache-ab/`)
 
 ## Architecture
@@ -268,8 +268,7 @@ Reports are written to `evals/report.json` and `evals/report.md`; the committed 
 │   ├── cli.py              # research, evals run, serve
 │   ├── config.py           # pydantic-settings env configuration
 │   ├── llm.py              # provider factory + OfflineChatModel
-│   ├── models.py           # typed domain/report/citation schemas
-│   └── workflow.py         # legacy linear workflow retained for regression coverage
+│   └── models.py           # typed domain/report/citation schemas
 ├── tests/                  # unit, graph, retrieval, API, eval, cassette tests
 ├── evals/                  # golden dataset, baseline, generated reports
 ├── docs/                   # architecture, evals, ADRs
