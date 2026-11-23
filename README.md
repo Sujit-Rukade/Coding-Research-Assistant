@@ -203,12 +203,26 @@ The golden dataset contains 16 developer-tool cases: five deterministic smoke ca
 | p50 / mean duration | 75s / 80s |
 | Total LLM calls | 206 |
 
+How to read this table:
+
+- **Citation coverage** checks that every citation ID a report section
+  references exists in the report. It does not measure whether the source
+  supports the claim.
+- **Durations** reflect a 10 requests/minute rate limit on the free tier, not
+  system latency.
+- All live runs predate the citation quote-verification and metric-hardening
+  commits and have not been re-measured.
+
+Across the four full runs made after the structured-output fix (`run-2`,
+`critic-off`, `critic-on`, `critic-on-rep2`; two Gemini lite models), 64 of 64
+cases completed and 61 of 64 produced a valid recommendation.
+
 Artifacts with full provenance (git commit, dataset SHA-256, model, command):
 `evals/live/2026-11-17/critic-on/`. See [`docs/benchmarks.md`](docs/benchmarks.md)
 for methodology, limitations, and two measured stories — a run on unfixed code
 scored 12.5% success and surfaced the structured-output bugs the fix resolved,
 and a critic A/B (`critic-off/` vs `critic-on/`) quantified the bounded critic
-at +13% LLM calls/latency for ~zero rescue on deterministic failures. A
+at +13% LLM calls (182 to 206) for ~zero rescue on deterministic failures. A
 retrieval-layer cache A/B (`evals/live/cache-ab/`) measured 100% of repeat
 provider calls avoided and ~100% latency reduction on warm lookups.
 
@@ -284,6 +298,7 @@ Reports are written to `evals/report.json` and `evals/report.md`; the committed 
 - [ADR-001: LangGraph Send vs asyncio](docs/adr/001-send-api-vs-asyncio.md)
 - [ADR-002: Evaluation methodology](docs/adr/002-eval-methodology.md)
 - [ADR-003: Citation design](docs/adr/003-citation-design.md)
+- [Benchmarks and limitations](docs/benchmarks.md)
 
 ## Docker and deployment
 
@@ -309,7 +324,7 @@ Current local verification: **41 tests passing**, strict mypy clean, ruff clean,
 ## Current limitations
 
 - Free DDG search quality is variable and can return non-official or weak sources.
-- Live-provider eval results are published in `docs/benchmarks.md` (two runs, honest limitations noted).
+- Live-provider eval results in `docs/benchmarks.md` cover five full runs on free-tier Gemini lite models. They predate the latest hardening commits and have not been re-measured.
 - Runtime counters are real (reducer-accumulated call counts), but token usage, per-node latency, and cost are not yet traced.
 - API jobs/events are bounded in-memory (eviction + concurrency limit); there is still no durable queue, auth, or multi-tenant isolation.
 - API streaming does not currently expose SQLite checkpoint resume; CLI checkpointing does.
