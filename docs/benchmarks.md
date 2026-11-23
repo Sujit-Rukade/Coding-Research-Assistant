@@ -118,7 +118,8 @@ change has not been re-measured.
 
 Same system configuration as critic-on (`gemini-3.1-flash-lite`,
 `MAX_RESEARCH_ATTEMPTS=2`), run a day later with
-`--judge-model gemini-3.5-flash-lite`. Manifest commit: `90d9905`.
+`--judge-model gemini-3.5-flash-lite`. Manifest commit: `90d9905`,
+published as `fd1371f` (see the provenance note under limitations).
 
 | Metric | critic-on (rep-1) | rep-2 |
 |---|---|---|
@@ -212,7 +213,7 @@ before it runs.
 
 ## Honest limitations
 
-- **Every live run here predates the post-audit hardening commits** (`f7e6623`
+- **Every live run here predates the post-audit hardening commits** (`435f8ac`
   onward: quote verification for citations, stricter predicted-tool and
   validity rules, retry query diversity, judge payload changes). The numbers
   describe the system and the metric definitions as they were at run time. No
@@ -233,10 +234,10 @@ before it runs.
   quota-degraded case. p50 (126s) is the more representative latency number.
 - **Manifest `git_commit` is `d1d1076` for the four 2026-11-17 runs** — the code was
   uncommitted at benchmark time (the repo predates these results). The
-  benchmarked code has since been committed as `cb540fb`; the run-1↔run-2
+  benchmarked code has since been committed as `2d4b57f`; the run-1↔run-2
   delta is described in "What run-1 found". Future manifests will resolve to
   commits that actually contain the benchmarked code (rep-2's manifest
-  resolves to `90d9905`, which does).
+  resolves to `90d9905`, published as `fd1371f`, which does).
 - **Lenient metrics are re-scored, not re-run** — `rescored_metrics.json` files
   are derived from the same stored expected/predicted labels, so they share
   each run's provenance exactly. The original `report.json` files are
@@ -248,6 +249,11 @@ before it runs.
 - run-1 and run-2 differ in *both* code and cache warmth — the improvement is
   primarily attributable to the fix (crash elimination), but the artifacts are
   reported as-is without a controlled ablation.
+- **Two manifests carry pre-publication commit hashes** — local history was
+  rebased before the first public push to drop local notes files. That changed
+  commit hashes without changing any source, test or eval file. `90d9905`
+  (rep-2) is published as `fd1371f`, and `33cd251` (cache benchmark) as
+  `e07eff4`. The artifacts themselves are unchanged.
 - **Constraint fit is inflated** — 6 of 16 cases have no constraints and score
   1.0 automatically; on the 10 constrained cases the mean is 0.70 (8 of 11
   must-include tools surfaced).

@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-19T02:05:34.321439+00:00",
-  "git_commit": "363dad17272302fcb97640c6f670dc96a67b3a29",
+  "generated_at": "2026-11-23T15:52:00.788883+00:00",
+  "git_commit": "54d51335c3c6c8246455d4b423d05123903fa5fd",
   "dataset_path": "evals\\dataset\\golden.json",
   "dataset_sha256": "805fc226ff2098825bd1b8132d7039b7b9ad00b746c886edda2fb76372a1ed27",
   "subset": "smoke",
